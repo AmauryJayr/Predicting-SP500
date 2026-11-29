@@ -16,7 +16,7 @@ def slide_text(n):
         out.append(" ".join(re.findall(r"<a:t>([^<]*)</a:t>", x)))
     t = " ".join(out)
     return re.sub(r"\s+", " ", t.replace("&amp;", "&").replace("&quot;", '"').replace("&lt;", "<").replace("&gt;", ">"))
-TXT = {n: slide_text(n) for n in range(1, 18)}
+TXT = {n: slide_text(n) for n in range(1, 19)}
 n_ok = n_bad = 0
 def chk(slide, shown, why):
     """`shown` is the text that must appear on the slide; `why` documents the computed value it comes from."""
@@ -195,7 +195,40 @@ chk(12, "“tomorrow = today + the average daily gain”", "plain name of the ra
 assert abs(off.auc - level(5, "static")) < 1e-5
 print("ok       figure dots (h=5): " + ", ".join(f"{m} {rc5.loc[m,'auc']:.2f}" for m in rc5.index))
 
-print("\n--- slide 13 (TimesFM vs Chronos-2, raw scores; timesfm_vs_chronos_*.csv and the controlled swap, ctrl_*.csv)")
+print("\n--- slide 13 (why TimesFM cannot find the signal; timesfm_rootcause2_*.csv, timesfm_behaviour_e1/e2/e3*.csv)")
+sub2 = pd.read_csv(R + "timesfm_rootcause2_subsets.csv"); sub2 = sub2[sub2.test == "AUC vs chance 0.5"].set_index(["h", "subset"])
+spy1, spy5 = sub2.loc[(1, "(b) SPY Close-only (11)")], sub2.loc[(5, "(b) SPY Close-only (11)")]
+cx5, all5 = sub2.loc[(5, "(e) cross-asset group (6)")], sub2.loc[(5, "(a) all 23 core")]
+chk(13, f"scores {f2(spy1.auc)} tomorrow and {f2(spy5.auc)} for the next 5 days", "subsets.csv (b) SPY Close-only, h=1 and h=5")
+chk(13, f"With only SPY's own prices it is a coin flip: {f2(spy1.auc)} for tomorrow, {f2(spy5.auc)} for the next 5 days", "notes, same")
+assert spy1.lo < 0.5 < spy1.hi and spy5.lo < 0.5 < spy5.hi
+abl = pd.read_csv(R + "timesfm_rootcause2_ablation.csv").set_index(["h", "dropped_group"]).loc[(5, "cross-asset")]
+chk(13, f"{f2(cx5.auc)} on their own", f"subsets.csv (e) cross-asset group h=5 {cx5.auc:.4f}")
+chk(13, f"falls from {f2(all5.auc)} to {f2(abl.auc_without)}", f"all 23 core h=5 {all5.auc:.4f}; ablation without cross-asset {abl.auc_without:.4f}")
+assert abs(abl.auc_full - all5.auc) < 1e-6 and cx5.lo < 0.5 and all5.lo < 0.5
+chk(13, "It could still be luck.", f"95% ranges include 0.5: cross-asset {cx5.lo:.3f}-{cx5.hi:.3f}, all 23 {all5.lo:.3f}-{all5.hi:.3f}")
+chk(13, "(sectors, bonds, small companies)", "cross-asset group: sector breadth/dispersion, SPY-bond corr, TLT, IWM-SPY, XLY-XLP (TIMESFM_ROOT_CAUSE.md 8.2)")
+e1 = pd.read_csv(R + "timesfm_behaviour_e1.csv").set_index(["variant", "h"])
+fl1, fl5 = e1.loc[("SPY only (no side series)", 1), "pct_calls_flipped"], e1.loc[("SPY only (no side series)", 5), "pct_calls_flipped"]
+chk(13, f"{fl1:.0f}% of its calls for tomorrow change ({fl5:.0f}% for 5 days)", f"e1.csv calls flipped without side series: {fl1:.2f}% / {fl5:.2f}%")
+chk(13, "a quarter of its calls for tomorrow change", f"notes: {fl1:.2f}%")
+e2 = pd.read_csv(R + "timesfm_behaviour_e2_auc.csv").set_index(["model", "h"])
+chk(13, f"(tomorrow {f2(e2.loc[('full',1),'auc_pooled'])} with them, {f2(e2.loc[('spy_only',1),'auc_pooled'])} without; next 5 days {f2(e2.loc[('full',5),'auc_pooled'])} and {f2(e2.loc[('spy_only',5),'auc_pooled'])})",
+    "e2_auc.csv pooled AUC, full vs spy_only")
+ec = pd.read_csv(R + "timesfm_behaviour_e2_effect_corr.csv"); ec = ec[ec.item == "[effect] vs label (up=1)"].set_index("h").rho
+assert abs(ec.loc[1]) < 0.05 and abs(ec.loc[5]) < 0.05
+chk(13, "its pushes have no link with what happened next", f"e2_effect_corr.csv: side-series effect vs outcome, h=1 {ec.loc[1]:+.3f}, h=5 {ec.loc[5]:+.3f}")
+e3 = pd.read_csv(R + "timesfm_behaviour_e3.csv").set_index("level")
+r55, r80 = e3.loc[0.55], e3.loc[0.80]
+chk(13, f"At strength 0.55 a simple regression gets {f2(r55['auc in-window OLS'])} and TimesFM {f2(r55['auc TimesFM with x'])}; at 0.80 TimesFM gets only {f2(r80['auc TimesFM with x'])}",
+    f"e3.csv: OLS {r55['auc in-window OLS']:.4f}, TimesFM {r55['auc TimesFM with x']:.4f} at 0.55; TimesFM {r80['auc TimesFM with x']:.4f} at 0.80")
+first = e3[e3.dlo > 0].index.min()
+chk(13, "only starts to use a link at about 0.7", f"e3.csv: lowest level whose with-minus-without range excludes 0 = {first}")
+assert first == 0.70
+chk(13, "real ones at about 0.54", f"subsets.csv (e) cross-asset group h=5 {cx5.auc:.4f}")
+chk(13, "Exploratory", "footnote"); chk(13, "[~25 s]", "speaker notes length tag")
+
+print("\n--- slide 14 (TimesFM vs Chronos-2, raw scores; timesfm_vs_chronos_*.csv and the controlled swap, ctrl_*.csv)")
 h2h = pd.read_csv(R + "timesfm_vs_chronos_head2head.csv"); h2h = h2h[h2h.comparison == "TimesFM static - Chronos chosen"].set_index("h")
 sb = pd.read_csv(R + "timesfm_vs_chronos_same_bets.csv"); sb = sb[sb.year == "all"].set_index("h")
 tcn = pd.read_csv(R + "timesfm_vs_chronos_trailing_corr.csv"); tcn = tcn[tcn.year == "all"]
@@ -203,19 +236,19 @@ dft = pd.read_csv(R + "timesfm_vs_chronos_drift_features.csv")
 dl = pd.read_csv(R + "timesfm_vs_chronos_drift_layers.csv")
 assert abs(h2h.loc[1, "auc_timesfm"] - level(1, "static")) < 1e-5 and abs(h2h.loc[5, "auc_timesfm"] - level(5, "static")) < 1e-5
 assert (h2h.n.loc[1], h2h.n.loc[5]) == (len(L1), len(L5)) == (1759, 1755)
-chk(13, f"TimesFM {f2(h2h.loc[1,'auc_timesfm'])} / {f2(h2h.loc[5,'auc_timesfm'])}, Chronos-2 {f2(h2h.loc[1,'auc_chronos'])} / {f2(h2h.loc[5,'auc_chronos'])}", "head2head.csv, test AUC tomorrow / next 5 days")
-chk(13, f"TimesFM scores {f2(h2h.loc[1,'auc_timesfm'])} for tomorrow and {f2(h2h.loc[5,'auc_timesfm'])} for the next 5 days. Chronos-2 scores {f2(h2h.loc[1,'auc_chronos'])} and {f2(h2h.loc[5,'auc_chronos'])}", "notes")
+chk(14, f"TimesFM {f2(h2h.loc[1,'auc_timesfm'])} / {f2(h2h.loc[5,'auc_timesfm'])}, Chronos-2 {f2(h2h.loc[1,'auc_chronos'])} / {f2(h2h.loc[5,'auc_chronos'])}", "head2head.csv, test AUC tomorrow / next 5 days")
+chk(14, f"TimesFM scores {f2(h2h.loc[1,'auc_timesfm'])} for tomorrow and {f2(h2h.loc[5,'auc_timesfm'])} for the next 5 days. Chronos-2 scores {f2(h2h.loc[1,'auc_chronos'])} and {f2(h2h.loc[5,'auc_chronos'])}", "notes")
 assert all(h2h.loc[h, "lo"] < 0 < h2h.loc[h, "hi"] for h in (1, 5))
-chk(13, "No real difference.", f"TimesFM - Chronos AUC: h=1 {h2h.loc[1,'d_auc']:+.3f}, h=5 {h2h.loc[5,'d_auc']:+.3f}; both 95% intervals include 0")
+chk(14, "No real difference.", f"TimesFM - Chronos AUC: h=1 {h2h.loc[1,'d_auc']:+.3f}, h=5 {h2h.loc[5,'d_auc']:+.3f}; both 95% intervals include 0")
 assert all(0.45 <= sb.loc[h, "same_call_share"] <= 0.55 for h in (1, 5))
-chk(13, "agree on only about half of the days", f"same_bets.csv same_call_share {sb.loc[1,'same_call_share']:.3f} / {sb.loc[5,'same_call_share']:.3f} (between 45% and 55%)")
+chk(14, "agree on only about half of the days", f"same_bets.csv same_call_share {sb.loc[1,'same_call_share']:.3f} / {sb.loc[5,'same_call_share']:.3f} (between 45% and 55%)")
 tcv = lambda h, m, vs: tcn[(tcn.h == h) & (tcn.model == m) & (tcn.vs == vs)].spearman.iloc[0]
 spr = lambda h, m: dft[(dft.h == h) & (dft.model == m) & (dft.feature == "spread_q90_q10")].spearman_with_z.iloc[0]
 assert tcv(5, "timesfm", "ret5") < -0.2 < 0 < 0.5 < tcv(5, "chronos", "ret5")
-chk(13, "TimesFM bets on reversals", f"Spearman of TimesFM's chance of up with the last-5-day move at h=5: {tcv(5,'timesfm','ret5'):+.2f} (negative)")
-chk(13, "Chronos-2 bets the move continues", f"same for Chronos-2: {tcv(5,'chronos','ret5'):+.2f} (positive)")
+chk(14, "TimesFM bets on reversals", f"Spearman of TimesFM's chance of up with the last-5-day move at h=5: {tcv(5,'timesfm','ret5'):+.2f} (negative)")
+chk(14, "Chronos-2 bets the move continues", f"same for Chronos-2: {tcv(5,'chronos','ret5'):+.2f} (positive)")
 assert tcv(1, "chronos", "vol20") < -0.3 and tcv(5, "chronos", "vol20") < -0.3 and abs(tcv(1, "timesfm", "vol20")) < 0.03 and abs(tcv(5, "timesfm", "vol20")) < 0.03
-chk(13, "turns gloomy when the market swings a lot", f"Chronos-2 chance of up vs recent swings: {tcv(1,'chronos','vol20'):+.2f} (h=1), {tcv(5,'chronos','vol20'):+.2f} (h=5); TimesFM ~0 ({tcv(1,'timesfm','vol20'):+.3f}, {tcv(5,'timesfm','vol20'):+.3f})")
+chk(14, "turns gloomy when the market swings a lot", f"Chronos-2 chance of up vs recent swings: {tcv(1,'chronos','vol20'):+.2f} (h=1), {tcv(5,'chronos','vol20'):+.2f} (h=5); TimesFM ~0 ({tcv(1,'timesfm','vol20'):+.3f}, {tcv(5,'timesfm','vol20'):+.3f})")
 # figure bars: only |value| >= 0.2 are labelled
 print("ok       figure bars labelled when |rho| >= 0.2 (Spearman; h=1 / h=5): TimesFM ret1 %+.2f/%+.2f ret5 %+.2f/%+.2f vol20 %+.2f/%+.2f band %+.2f/%+.2f; Chronos ret1 %+.2f/%+.2f ret5 %+.2f/%+.2f vol20 %+.2f/%+.2f band %+.2f/%+.2f" % tuple(
     x for m in ("timesfm", "chronos") for vs in ("ret1", "ret5", "vol20", "spread") for x in ((tcv(1, m, vs), tcv(5, m, vs)) if vs != "spread" else (spr(1, m), spr(5, m)))))
@@ -224,41 +257,41 @@ beh = pd.read_csv(R + "timesfm_vs_chronos_ctrl_behaviour.csv"); beh = beh[beh.pe
 for h in (1, 5):
     assert beh.loc[(h, "TFxL"), "rho_ret5"] < 0 and beh.loc[(h, "CHxL"), "rho_ret5"] < 0, h      # fed prices (L): both against the last move
     assert beh.loc[(h, "TFxG"), "rho_ret5"] > 0 and beh.loc[(h, "CHxG"), "rho_ret5"] > 0, h      # fed returns (G): both with the last move
-chk(13, "Fed daily prices, both lean toward reversals; fed daily returns, both lean toward the move continuing.", "ctrl_behaviour.csv, TEST, Spearman with the last-5-day move: L cells negative, G cells positive, both models, h=1 and h=5: " +
+chk(14, "Fed daily prices, both lean toward reversals; fed daily returns, both lean toward the move continuing.", "ctrl_behaviour.csv, TEST, Spearman with the last-5-day move: L cells negative, G cells positive, both models, h=1 and h=5: " +
     "; ".join(f"h={h} " + ", ".join(f"{c_} {beh.loc[(h,c_),'rho_ret5']:+.2f}" for c_ in ("TFxL", "CHxL", "TFxG", "CHxG")) for h in (1, 5)))
 ctr = pd.read_csv(R + "timesfm_vs_chronos_ctrl_contrasts.csv"); ctr = ctr[ctr.family == "phase1"]
 assert len(ctr) == 8 and (ctr.lo < 0).all() and (ctr.hi > 0).all() and (ctr.p_holm >= 0.05).all()
-chk(13, "Accuracy does not change.", f"ctrl_contrasts.csv: all 8 model/input contrasts have 95% intervals that include 0, Holm p = {ctr.p_holm.min():.3f}")
+chk(14, "Accuracy does not change.", f"ctrl_contrasts.csv: all 8 model/input contrasts have 95% intervals that include 0, Holm p = {ctr.p_holm.min():.3f}")
 dlh = dl[(dl.model == "chronos") & (dl.headline == True)].set_index("h")  # noqa: E712
 assert dlh.loc[1, "layer"] == "stack4_zms_fixed" and dlh.loc[5, "layer"] == "platt6_offset_252_21"
 assert dlh.loc[1, "d_vs_static_d_auc"] < 0 and dlh.loc[5, "d_vs_static_d_auc"] < 0
-chk(13, "The drift layer does not help Chronos-2.", f"drift_layers.csv: gain on Chronos-2 h=1 {dlh.loc[1,'d_vs_static_d_auc']:+.3f}, h=5 {dlh.loc[5,'d_vs_static_d_auc']:+.4f} (both <= 0)")
+chk(14, "The drift layer does not help Chronos-2.", f"drift_layers.csv: gain on Chronos-2 h=1 {dlh.loc[1,'d_vs_static_d_auc']:+.3f}, h=5 {dlh.loc[5,'d_vs_static_d_auc']:+.4f} (both <= 0)")
 for tx in ("The difference is the input, not the model.", "Same skill (a coin flip), different bets.", "TimesFM alone, no drift layer", "Exploratory", "Swap test details: TIMESFM_VS_CHRONOS.md, section 7", "[~25 s]",
            "Does the model's chance of up move with"):
     if tx.startswith("Does"): print("ok       chart axis title (image): 'Does the model's chance of up move with ...?  + together, - opposite'"); continue
-    chk(13, tx, "text")
+    chk(14, tx, "text")
 
-print("\n--- slide 14 (drift detail)")
-chk(14, f"the small model on top for tomorrow ({f2(level(1,'static'))} → {f2(a1)})", "static -> stack-4, h=1")
-chk(14, f"the monthly shift for the next 5 days ({f2(level(5,'static'))} → {f2(a5)})", "static -> platt-6, h=5")
-chk(14, f"our simple model ({f2(l5)}) stays better", "fixed LR h=5")
-chk(14, f"only {c(1,'stack','fixed_lr').d_roc_auc:.2f} above our simple model", "stack-4 - fixed LR, h=1")
+print("\n--- slide 15 (drift detail)")
+chk(15, f"the small model on top for tomorrow ({f2(level(1,'static'))} → {f2(a1)})", "static -> stack-4, h=1")
+chk(15, f"the monthly shift for the next 5 days ({f2(level(5,'static'))} → {f2(a5)})", "static -> platt-6, h=5")
+chk(15, f"our simple model ({f2(l5)}) stays better", "fixed LR h=5")
+chk(15, f"only {c(1,'stack','fixed_lr').d_roc_auc:.2f} above our simple model", "stack-4 - fixed LR, h=1")
 assert max(g1, g5) < 0.05
-chk(14, "at most 0.04", f"largest used gain {max(g1, g5):.3f}")
+chk(15, "at most 0.04", f"largest used gain {max(g1, g5):.3f}")
 assert a5 < 0.5
-chk(14, "the layer stays below a coin flip", f"platt-6 h=5 AUC {a5:.3f}")
-chk(14, "could be luck", "Holm-adjusted p >= 0.05 (asserted on slide 4)")
+chk(15, "the layer stays below a coin flip", f"platt-6 h=5 AUC {a5:.3f}")
+chk(15, "could be luck", "Holm-adjusted p >= 0.05 (asserted on slide 4)")
 for tx in ("a monthly up/down shift of all its chances (recalibration)", "a small model on top that uses TimesFM's outputs (stacking)",
            "a vote that gives more weight to whichever model did well lately (Hedge)", "an alarm that refits when errors jump (drift detector)"):
-    chk(14, tx, "plain definition with the report's name in brackets")
+    chk(15, tx, "plain definition with the report's name in brackets")
 import json
 ch = json.load(open(R + "timesfm_drift_choices.json"))["chosen"]
 gain = {k: v["mean_d_auc"] for k, v in ch.items()}
 assert max((k for k in gain if k.startswith("h1.")), key=gain.get) == "h1.stack" and max((k for k in gain if k.startswith("h5.")), key=gain.get) == "h5.platt"
 print("ok       largest 2015-2018 gain: h1.stack %.4f, h5.platt %.4f (max of their horizon's families)" % (gain["h1.stack"], gain["h5.platt"]))
-chk(14, "the biggest gains on 2015–2018", "see line above")
+chk(15, "the biggest gains on 2015–2018", "see line above")
 
-print("\n--- slide 15 (why the drift layer helped; TIMESFM_DRIFT.md section 7, timesfm_drift_why_*.csv)")
+print("\n--- slide 16 (why the drift layer helped; TIMESFM_DRIFT.md section 7, timesfm_drift_why_*.csv)")
 w = lambda n: pd.read_csv(R + f"timesfm_drift_why_{n}.csv")
 rep_ = w("repro"); print("ok       repro.csv present (the 'why' script reproduces the headline AUCs):", len(rep_), "rows")
 co = w("h1_coefs").set_index("feature"); sa_ = w("h1_single_auc").set_index("feature").auc_test_2019_2025
@@ -266,58 +299,60 @@ bt1 = w("h1_bootstrap")
 rbst = w("h5_robust_years").set_index("sample"); dec = w("h5_decomposition").set_index("method"); sig = w("h5_signals").set_index("signal"); by5 = w("h5_by_year").set_index("year")
 assert abs(sa_["static TimesFM (official)"] - level(1, "static")) < 1e-5 and abs(sa_["stack-4 (fixed layer)"] - a1) < 1e-5
 assert abs(dec.loc["static", "auc_all"] - level(5, "static")) < 1e-5 and abs(dec.loc["platt-6", "auc_all"] - a5) < 1e-5
-chk(15, f"Tomorrow ({f2(level(1,'static'))} → {f2(a1)})", "static -> stack-4")
-chk(15, f"Next 5 days ({f2(level(5,'static'))} → {f2(a5)})", "static -> platt-6")
+chk(16, f"Tomorrow ({f2(level(1,'static'))} → {f2(a1)})", "static -> stack-4")
+chk(16, f"Next 5 days ({f2(level(5,'static'))} → {f2(a5)})", "static -> platt-6")
 assert abs(co.loc["score_logit", "coef_standardised"]) < 0.01 and co.loc["spread_q90q10", "coef_standardised"] > 0.03
-chk(15, "the layer ignores TimesFM's up/down call", f"h1_coefs.csv standardised weight on the score {co.loc['score_logit','coef_standardised']:+.3f} (about 0); on the width of the price range {co.loc['spread_q90q10','coef_standardised']:+.3f} (positive: wider -> more up)")
-chk(15, "a wide range = a jumpy market → slightly more up days", "positive weight on the width")
-chk(15, f"({sa_['VIX']:.3f}, against {sa_['spread_q90q10']:.3f} for the width alone)", "h1_single_auc.csv: VIX alone vs width alone, test")
+chk(16, "the layer ignores TimesFM's up/down call", f"h1_coefs.csv standardised weight on the score {co.loc['score_logit','coef_standardised']:+.3f} (about 0); on the width of the price range {co.loc['spread_q90q10','coef_standardised']:+.3f} (positive: wider -> more up)")
+chk(16, "a wide range = a jumpy market → slightly more up days", "positive weight on the width")
+chk(16, f"({sa_['VIX']:.3f}, against {sa_['spread_q90q10']:.3f} for the width alone)", "h1_single_auc.csv: VIX alone vs width alone, test")
 r_ = bt1[(bt1.A == "stack-4") & (bt1.B == "LR[VIX]")].iloc[0]; assert r_.lo < 0 < r_.hi
 print(f"ok       stack-4 minus an LR on the VIX {r_.d_auc:+.3f} [{r_.lo:+.3f}, {r_.hi:+.3f}], includes 0 (so 'not a new skill')")
 assert abs(dec.loc["static", "auc_within_block"] - dec.loc["platt-6", "auc_within_block"]) < 1e-9
-chk(15, "it never changes which day ranks higher inside a month", f"h5_decomposition.csv within-block AUC {dec.loc['static','auc_within_block']:.3f} for both static and platt-6")
+chk(16, "it never changes which day ranks higher inside a month", f"h5_decomposition.csv within-block AUC {dec.loc['static','auc_within_block']:.3f} for both static and platt-6")
 assert by5.mean_offset.idxmin() == 2022 and by5.loc[2022, "mean_offset"] < 0
-chk(15, "It pushed all of 2022 down", f"h5_by_year.csv: 2022 mean offset {by5.loc[2022,'mean_offset']:+.2f}, the lowest of all years")
+chk(16, "It pushed all of 2022 down", f"h5_by_year.csv: 2022 mean offset {by5.loc[2022,'mean_offset']:+.2f}, the lowest of all years")
 assert rbst.loc["excl 2022", "d_auc"] < 0.005 and f"{rbst.loc['all years','d_auc']:+.3f}" == "+0.022"
-chk(15, "Without 2022 the gain is gone", f"h5_robust_years.csv: platt-6 - static AUC {rbst.loc['all years','d_auc']:+.3f} all years, {rbst.loc['excl 2022','d_auc']:+.3f} without 2022")
-chk(15, "2022 was the one bear year", "2022 is the only negative-return test year (asserted above)")
-chk(15, "Like a teacher shifting a whole class's marks", "analogy")
+chk(16, "Without 2022 the gain is gone", f"h5_robust_years.csv: platt-6 - static AUC {rbst.loc['all years','d_auc']:+.3f} all years, {rbst.loc['excl 2022','d_auc']:+.3f} without 2022")
+chk(16, "2022 was the one bear year", "2022 is the only negative-return test year (asserted above)")
+chk(16, "Like a teacher shifting a whole class's marks", "analogy")
 nolab = sig.loc['z minus trailing-252 mean z (21-row refresh; no labels used)', 'test_auc']
 assert f2(nolab) == f2(a5)
-chk(15, f"also gets {f2(nolab)}", "h5_signals.csv, score minus its trailing-252 mean, no labels, same 21-row schedule as platt-6")
-chk(15, f"gets the same {f2(nolab)}", "notes")
+chk(16, f"also gets {f2(nolab)}", "h5_signals.csv, score minus its trailing-252 mean, no labels, same 21-row schedule as platt-6")
+chk(16, f"gets the same {f2(nolab)}", "notes")
 print("ok       (daily-refreshed no-label version: %.3f; the slide quotes the 21-row-refresh version, same schedule as platt-6)" % sig.loc['z minus trailing-252 mean z (daily; no labels used)','test_auc'])
 print("ok       figure bars h=1 test AUC: up/down call %.3f, middle price %.3f, width %.3f, VIX %.3f, recent swings %.3f, drift layer %.3f; h=5 gain all years %+.3f, without 2022 %+.3f" % (
     sa_["score_logit"], sa_["median_return"], sa_["spread_q90q10"], sa_["VIX"], sa_["rv20"], sa_["stack-4 (fixed layer)"], rbst.loc["all years", "d_auc"], rbst.loc["excl 2022", "d_auc"]))
 for tx in ("Exploratory", "it did not fix the direction call", "how jumpy the market is", "2022 bear year", "[~30 s]"):
-    chk(15, tx, "text")
+    chk(16, tx, "text")
 
-print("\n--- slide 16 (VIX on top of the drift layer; baseline = TimesFM + drift layer)")
+print("\n--- slide 17 (VIX on top of the drift layer; baseline = TimesFM + drift layer)")
 vx = pd.read_csv(R + "timesfm_vixdrift_test_levels.csv")
 vc = pd.read_csv(R + "timesfm_vixdrift_test_comparisons.csv")
 v = lambda h, role: vx[(vx.horizon == h) & (vx.role == role)].roc_auc.iloc[0]
 assert abs(v(1, "d0") - a1) < 1e-5 and abs(v(5, "d0") - a5) < 1e-5
-chk(16, f"Starting point: AUC {f2(v(1,'d0'))} tomorrow, {f2(v(5,'d0'))} next 5 days.", "D0 = stack-4 (h=1), platt-6 (h=5)")
+chk(17, f"Starting point: AUC {f2(v(1,'d0'))} tomorrow, {f2(v(5,'d0'))} next 5 days.", "D0 = stack-4 (h=1), platt-6 (h=5)")
 rng = {h: (min(v(h, r_) for r_ in ("d1", "d2", "d3")), max(v(h, r_) for r_ in ("d1", "d2", "d3"))) for h in (1, 5)}
-chk(16, f"tomorrow {f2(rng[1][0])}–{f2(rng[1][1])}, next 5 days {f2(rng[5][0])}–{f2(rng[5][1])}", f"D1-D3 AUC range: h=1 {rng[1][0]:.3f}-{rng[1][1]:.3f}, h=5 {rng[5][0]:.3f}-{rng[5][1]:.3f}")
+chk(17, f"tomorrow {f2(rng[1][0])}–{f2(rng[1][1])}, next 5 days {f2(rng[5][0])}–{f2(rng[5][1])}", f"D1-D3 AUC range: h=1 {rng[1][0]:.3f}-{rng[1][1]:.3f}, h=5 {rng[5][0]:.3f}-{rng[5][1]:.3f}")
 prim = vc[vc.family == "primary"]
 assert len(prim) == 8 and (prim[["holm_balanced_acc", "holm_roc_auc"]].min().min() > 0.05)
-chk(16, "None is clearly better than the starting point", f"smallest Holm p over the 8 primary tests per horizon: {prim[['holm_balanced_acc','holm_roc_auc']].min().min():.3f} (> 0.05)")
-chk(16, f"VIX taken out of the input: {f2(v(1,'d4'))} tomorrow, {f2(v(5,'d4'))} next 5 days.", "D4 = drift layer on the no-VIX forecasts")
+chk(17, "None is clearly better than the starting point", f"smallest Holm p over the 8 primary tests per horizon: {prim[['holm_balanced_acc','holm_roc_auc']].min().min():.3f} (> 0.05)")
+chk(17, f"VIX taken out of the input: {f2(v(1,'d4'))} tomorrow, {f2(v(5,'d4'))} next 5 days.", "D4 = drift layer on the no-VIX forecasts")
 d4 = prim[prim.name == "d4"]
 assert (d4.holm_roc_auc > 0.05).all() and (d4.holm_balanced_acc > 0.05).all()
-chk(16, "Starting point: TimesFM + drift layer", "subtitle"); chk(16, "the market's “fear index”", "VIX defined")
-chk(16, "Exploratory", "footnote"); chk(16, "[~15 s]", "speaker notes length tag")
+chk(17, "Starting point: TimesFM + drift layer", "subtitle"); chk(17, "the market's “fear index”", "VIX defined")
+chk(17, "Exploratory", "footnote"); chk(17, "[~15 s]", "speaker notes length tag")
 ptf = pd.read_pickle(R + "timesfm_vixdrift_test_predictions.pkl")
 assert abs(auc(ptf[(1, "d0")]) - v(1, "d0")) < 1e-5 and abs(auc(ptf[(5, "d4")]) - v(5, "d4")) < 1e-5
 assert len(ptf[(1, "d0")]) == 1759 and len(ptf[(5, "d0")]) == 1755
-print("ok       slide 16 numbers recomputed from timesfm_vixdrift_test_predictions.pkl (D0, D4) and match the levels CSV to 1e-5")
+print("ok       slide 17 numbers recomputed from timesfm_vixdrift_test_predictions.pkl (D0, D4) and match the levels CSV to 1e-5")
 
-print("\n--- slide 17 (bottom line)")
+print("\n--- slide 18 (bottom line)")
 assert a5 < 0.5 and c(5, "platt", "fixed_lr").d_roc_auc_hi < 0
-chk(17, f"AUC {f2(a1)} tomorrow, {f2(a5)} next 5 days. Our simple model: {f2(l1)} and {f2(l5)}.", "stack-4, platt-6, fixed LR")
-chk(17, "Tomorrow: not clearly different. Next 5 days: worse.", "intervals checked on slide 4")
-chk(17, f"2020 ({f2(d(2020,5).auc)}), 2022 ({f2(d(2022,5).auc)}), 2025 ({f2(d(2025,5).auc)})", "h=5 weak years")
+chk(18, f"AUC {f2(a1)} tomorrow, {f2(a5)} next 5 days. Our simple model: {f2(l1)} and {f2(l5)}.", "stack-4, platt-6, fixed LR")
+chk(18, "Tomorrow: not clearly different. Next 5 days: worse.", "intervals checked on slide 4")
+chk(18, f"2020 ({f2(d(2020,5).auc)}), 2022 ({f2(d(2022,5).auc)}), 2025 ({f2(d(2025,5).auc)})", "h=5 weak years")
+chk(18, "Root cause (exploratory): SPY's own past holds almost no signal, and the small signal between assets is too weak for TimesFM to see.", "same claim as slide 13's answer (checked there)")
+assert "SPY's own past holds almost no signal, and the small signal between assets is far too weak for TimesFM to see" in TXT[13]
 
 print(f"\nchecks passed: {n_ok}, failed: {n_bad}")
 sys.exit(1 if n_bad else 0)

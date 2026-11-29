@@ -167,7 +167,7 @@ for yr in range(2019, 2026):
               labelcolor=INK, columnspacing=1.2, handlelength=1.2, borderaxespad=0.15)
     fig.savefig(FIG / f"year_{yr}.png", dpi=DPI); plt.close(fig)
 
-# ---------------- slide 13: TimesFM vs Chronos-2, what each raw score follows (Spearman, test days)
+# ---------------- slide 14: TimesFM vs Chronos-2, what each raw score follows (Spearman, test days)
 tc = pd.read_csv(RES / "timesfm_vs_chronos_trailing_corr.csv"); tc = tc[tc.year == "all"]
 df_ = pd.read_csv(RES / "timesfm_vs_chronos_drift_features.csv"); df_ = df_[df_.feature == "spread_q90_q10"]
 def sp(h, model, vs):
@@ -195,7 +195,7 @@ fig.legend(hd, lb, loc="upper right", ncol=2, frameon=False, fontsize=13, labelc
 fig.supxlabel("Does the model's chance of up move with ...?   + together, \u2212 opposite", fontsize=12, color=MUTE, y=0.0)
 fig.tight_layout(rect=(0, 0, 1, 0.92)); fig.savefig(FIG / "timesfm_vs_chronos.png", dpi=DPI); plt.close(fig)
 
-# ---------------- slide 15: why the drift layer helped (TIMESFM_DRIFT.md section 7)
+# ---------------- slide 16: why the drift layer helped (TIMESFM_DRIFT.md section 7)
 sa = pd.read_csv(RES / "timesfm_drift_why_h1_single_auc.csv").set_index("feature").auc_test_2019_2025
 rb = pd.read_csv(RES / "timesfm_drift_why_h5_robust_years.csv").set_index("sample")
 fig, (a1_, a2_) = plt.subplots(1, 2, figsize=(6.9, 4.2), gridspec_kw={"width_ratios": [3.1, 1.5]})
@@ -252,7 +252,49 @@ ax.plot([], [], "D", ms=6, mfc="white", mec="#444", label="2025")
 ax.legend(loc="lower left", fontsize=12, frameon=False, ncol=4, handletextpad=.2, columnspacing=.8, bbox_to_anchor=(0.0, 1.06), title=None, title_fontsize=12, alignment="left")
 fig.tight_layout(); fig.savefig(FIG / "root_cause.png", dpi=DPI, facecolor="white"); plt.close(fig)
 
-# ---------------- slides 14 and 16: bar charts of test AUC by method (were drawn by the study scripts' report(); same data, plain labels)
+# ---------------- slide 13: why TimesFM cannot find the signal (TIMESFM_ROOT_CAUSE.md section 8; TIMESFM_BEHAVIOUR.md section 3)
+sub2 = pd.read_csv(RES / "timesfm_rootcause2_subsets.csv")
+sub2 = sub2[(sub2.h == 5) & (sub2.test == "AUC vs chance 0.5")].set_index("subset")
+e3 = pd.read_csv(RES / "timesfm_behaviour_e3.csv")
+off5 = comp.loc[("official", 5)]
+SIG = [("Our model:\nSPY prices only", sub2.loc["(b) SPY Close-only (11)"], BLUE), ("Our model:\nother assets only", sub2.loc["(e) cross-asset group (6)"], BLUE),
+       ("Our model:\nall 23 features", sub2.loc["(a) all 23 core"], BLUE)]
+fig, (a1, a2) = plt.subplots(1, 2, figsize=(7.8, 5.0), gridspec_kw={"width_ratios": [1, 1.25], "wspace": 0.45})
+yv = np.arange(4)[::-1]
+a1.axvline(0.5, ls="--", c=INK, lw=1.3, zorder=1)
+rows_ = [(lab, r_.auc, r_.lo, r_.hi, cc) for lab, r_, cc in SIG] + [("TimesFM-3", off5.auc_pooled, off5.ci_lo, off5.ci_hi, "#c0392b")]
+for y_, (lab, a, lo, hi, cc) in zip(yv, rows_):
+    a1.hlines(y_, lo, hi, color=cc, lw=2.4, alpha=.5, zorder=2)
+    a1.plot(a, y_, "o", ms=10, color=cc, zorder=4)
+    a1.text(0.612, y_, f"{a:.2f}", va="center", ha="left", fontsize=13, color=INK, fontweight="bold")
+a1.axhline(0.5, color=GRID, lw=1.0)
+a1.set_yticks(yv); a1.set_yticklabels([r[0] for r in rows_], fontsize=12, color=INK)
+a1.set_xlim(0.39, 0.65); a1.set_ylim(-0.6, 3.75); a1.set_xticks([0.4, 0.5, 0.6])
+a1.tick_params(axis="x", labelsize=12, colors=MUTE)
+for sp_ in ("top", "right"): a1.spines[sp_].set_visible(False)
+a1.text(0.497, 3.45, "coin flip", ha="right", va="bottom", fontsize=11, color=INK)
+a1.set_title("Real data, next 5 days:\nwhere is the signal?", fontsize=13, color=INK, loc="left", fontweight="bold")
+a1.set_xlabel("Test AUC (bar = range luck could give)", fontsize=11, color=MUTE)
+clean(a2)
+x_ = e3["auc oracle (true x today)"]
+a2.axvspan(0.53, 0.55, color=YELLOW, alpha=0.28, lw=0, zorder=0)
+a2.text(0.558, 0.435, "\u2190 real links between\n    assets (about 0.54)", fontsize=10.5, color=MUTE, va="bottom", ha="left")
+a2.plot(x_, e3["auc in-window OLS"], "-o", color=SLATE, ms=5, lw=2, label="simple regression,\nsame 256 days", zorder=3)
+a2.plot(x_, e3["auc TimesFM with x"], "-o", color="#c0392b", ms=5, lw=2.4, label="TimesFM-3", zorder=4)
+a2.axhline(0.5, color=INK, lw=1.2, ls="--", zorder=1)
+a2.set_xlim(0.47, 0.92); a2.set_ylim(0.425, 0.93)
+a2.set_xticks([0.5, 0.6, 0.7, 0.8, 0.9]); a2.set_yticks([0.5, 0.6, 0.7, 0.8, 0.9])
+a2.tick_params(labelsize=12)
+a2.set_xlabel("Link strength (best possible AUC)", fontsize=11, color=MUTE)
+a2.set_ylabel("AUC it gets", fontsize=11, color=MUTE)
+a2.set_title("Made-up data: can\nTimesFM see a link?", fontsize=13, color=INK, loc="left", fontweight="bold")
+a2.text(0.72, 0.80, "simple regression,\nsame 256 days", fontsize=10.5, color=SLATE, ha="right", va="center", fontweight="bold")
+a2.text(0.70, 0.56, "TimesFM-3", fontsize=11, color="#c0392b", ha="center", va="bottom", fontweight="bold")
+a2.text(0.915, 0.505, "coin flip", fontsize=10.5, color=INK, ha="right", va="bottom")
+fig.subplots_adjust(left=0.215, right=0.985, top=0.85, bottom=0.13)
+fig.savefig(FIG / "signal_where.png", dpi=DPI, facecolor="white"); plt.close(fig)
+
+# ---------------- slides 15 and 17: bar charts of test AUC by method (were drawn by the study scripts' report(); same data, plain labels)
 def method_chart(L, names, fname, tick_size):
     fig, ax = plt.subplots(figsize=(7.5, 4.2)); clean(ax)
     w = 0.36

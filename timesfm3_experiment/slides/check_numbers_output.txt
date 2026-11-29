@@ -126,78 +126,96 @@ ok       2020 and 2022 AUC below 0.45 for the network part AND for random walk +
 ok   slide 12  '“tomorrow = today + the average daily gain”'     <- plain name of the random walk + drift baseline
 ok       figure dots (h=5): TimesFM official 0.46, Transformer part only 0.48, Detrending-line slope only 0.47, Random walk + drift 0.50, AR(5) on returns 0.49, ETS damped trend 0.50
 
---- slide 13 (TimesFM vs Chronos-2, raw scores; timesfm_vs_chronos_*.csv and the controlled swap, ctrl_*.csv)
-ok   slide 13  'TimesFM 0.48 / 0.46, Chronos-2 0.48 / 0.48'      <- head2head.csv, test AUC tomorrow / next 5 days
-ok   slide 13  'TimesFM scores 0.48 for tomorrow and 0.46 for the next 5 days. Chronos-2 scores 0.48 and 0.48'  <- notes
-ok   slide 13  'No real difference.'                             <- TimesFM - Chronos AUC: h=1 +0.005, h=5 -0.019; both 95% intervals include 0
-ok   slide 13  'agree on only about half of the days'            <- same_bets.csv same_call_share 0.476 / 0.501 (between 45% and 55%)
-ok   slide 13  'TimesFM bets on reversals'                       <- Spearman of TimesFM's chance of up with the last-5-day move at h=5: -0.23 (negative)
-ok   slide 13  'Chronos-2 bets the move continues'               <- same for Chronos-2: +0.60 (positive)
-ok   slide 13  'turns gloomy when the market swings a lot'       <- Chronos-2 chance of up vs recent swings: -0.61 (h=1), -0.36 (h=5); TimesFM ~0 (+0.015, +0.019)
+--- slide 13 (why TimesFM cannot find the signal; timesfm_rootcause2_*.csv, timesfm_behaviour_e1/e2/e3*.csv)
+ok   slide 13  'scores 0.50 tomorrow and 0.49 for the next 5 days'  <- subsets.csv (b) SPY Close-only, h=1 and h=5
+ok   slide 13  "With only SPY's own prices it is a coin flip: 0.50 for tomorrow, 0.49 for the next 5 days"  <- notes, same
+ok   slide 13  '0.54 on their own'                               <- subsets.csv (e) cross-asset group h=5 0.5393
+ok   slide 13  'falls from 0.54 to 0.50'                         <- all 23 core h=5 0.5355; ablation without cross-asset 0.5017
+ok   slide 13  'It could still be luck.'                         <- 95% ranges include 0.5: cross-asset 0.492-0.581, all 23 0.493-0.582
+ok   slide 13  '(sectors, bonds, small companies)'               <- cross-asset group: sector breadth/dispersion, SPY-bond corr, TLT, IWM-SPY, XLY-XLP (TIMESFM_ROOT_CAUSE.md 8.2)
+ok   slide 13  '25% of its calls for tomorrow change (19% for 5 days)'  <- e1.csv calls flipped without side series: 25.00% / 19.25%
+ok   slide 13  'a quarter of its calls for tomorrow change'      <- notes: 25.00%
+ok   slide 13  '(tomorrow 0.48 with them, 0.50 without; next 5 days 0.46 and 0.45)'  <- e2_auc.csv pooled AUC, full vs spy_only
+ok   slide 13  'its pushes have no link with what happened next'  <- e2_effect_corr.csv: side-series effect vs outcome, h=1 -0.036, h=5 +0.014
+ok   slide 13  'At strength 0.55 a simple regression gets 0.54 and TimesFM 0.50; at 0.80 TimesFM gets only 0.55'  <- e3.csv: OLS 0.5370, TimesFM 0.4979 at 0.55; TimesFM 0.5546 at 0.80
+ok   slide 13  'only starts to use a link at about 0.7'          <- e3.csv: lowest level whose with-minus-without range excludes 0 = 0.7
+ok   slide 13  'real ones at about 0.54'                         <- subsets.csv (e) cross-asset group h=5 0.5393
+ok   slide 13  'Exploratory'                                     <- footnote
+ok   slide 13  '[~25 s]'                                         <- speaker notes length tag
+
+--- slide 14 (TimesFM vs Chronos-2, raw scores; timesfm_vs_chronos_*.csv and the controlled swap, ctrl_*.csv)
+ok   slide 14  'TimesFM 0.48 / 0.46, Chronos-2 0.48 / 0.48'      <- head2head.csv, test AUC tomorrow / next 5 days
+ok   slide 14  'TimesFM scores 0.48 for tomorrow and 0.46 for the next 5 days. Chronos-2 scores 0.48 and 0.48'  <- notes
+ok   slide 14  'No real difference.'                             <- TimesFM - Chronos AUC: h=1 +0.005, h=5 -0.019; both 95% intervals include 0
+ok   slide 14  'agree on only about half of the days'            <- same_bets.csv same_call_share 0.476 / 0.501 (between 45% and 55%)
+ok   slide 14  'TimesFM bets on reversals'                       <- Spearman of TimesFM's chance of up with the last-5-day move at h=5: -0.23 (negative)
+ok   slide 14  'Chronos-2 bets the move continues'               <- same for Chronos-2: +0.60 (positive)
+ok   slide 14  'turns gloomy when the market swings a lot'       <- Chronos-2 chance of up vs recent swings: -0.61 (h=1), -0.36 (h=5); TimesFM ~0 (+0.015, +0.019)
 ok       figure bars labelled when |rho| >= 0.2 (Spearman; h=1 / h=5): TimesFM ret1 +0.07/-0.05 ret5 -0.16/-0.23 vol20 +0.02/+0.02 band -0.03/-0.07; Chronos ret1 -0.06/+0.28 ret5 +0.11/+0.60 vol20 -0.61/-0.36 band -0.72/-0.59
-ok   slide 13  'Fed daily prices, both lean toward reversals; fed daily returns, both lean toward the move continuing.'  <- ctrl_behaviour.csv, TEST, Spearman with the last-5-day move: L cells negative, G cells positive, both models, h=1 and h=5: h=1 TFxL -0.30, CHxL -0.19, TFxG +0.03, CHxG +0.26; h=5 TFxL -0.31, CHxL -0.08, TFxG +0.17, CHxG +0.33
-ok   slide 13  'Accuracy does not change.'                       <- ctrl_contrasts.csv: all 8 model/input contrasts have 95% intervals that include 0, Holm p = 1.000
-ok   slide 13  'The drift layer does not help Chronos-2.'        <- drift_layers.csv: gain on Chronos-2 h=1 -0.009, h=5 -0.0003 (both <= 0)
-ok   slide 13  'The difference is the input, not the model.'     <- text
-ok   slide 13  'Same skill (a coin flip), different bets.'       <- text
-ok   slide 13  'TimesFM alone, no drift layer'                   <- text
-ok   slide 13  'Exploratory'                                     <- text
-ok   slide 13  'Swap test details: TIMESFM_VS_CHRONOS.md, section 7'  <- text
-ok   slide 13  '[~25 s]'                                         <- text
+ok   slide 14  'Fed daily prices, both lean toward reversals; fed daily returns, both lean toward the move continuing.'  <- ctrl_behaviour.csv, TEST, Spearman with the last-5-day move: L cells negative, G cells positive, both models, h=1 and h=5: h=1 TFxL -0.30, CHxL -0.19, TFxG +0.03, CHxG +0.26; h=5 TFxL -0.31, CHxL -0.08, TFxG +0.17, CHxG +0.33
+ok   slide 14  'Accuracy does not change.'                       <- ctrl_contrasts.csv: all 8 model/input contrasts have 95% intervals that include 0, Holm p = 1.000
+ok   slide 14  'The drift layer does not help Chronos-2.'        <- drift_layers.csv: gain on Chronos-2 h=1 -0.009, h=5 -0.0003 (both <= 0)
+ok   slide 14  'The difference is the input, not the model.'     <- text
+ok   slide 14  'Same skill (a coin flip), different bets.'       <- text
+ok   slide 14  'TimesFM alone, no drift layer'                   <- text
+ok   slide 14  'Exploratory'                                     <- text
+ok   slide 14  'Swap test details: TIMESFM_VS_CHRONOS.md, section 7'  <- text
+ok   slide 14  '[~25 s]'                                         <- text
 ok       chart axis title (image): 'Does the model's chance of up move with ...?  + together, - opposite'
 
---- slide 14 (drift detail)
-ok   slide 14  'the small model on top for tomorrow (0.48 → 0.52)'  <- static -> stack-4, h=1
-ok   slide 14  'the monthly shift for the next 5 days (0.46 → 0.48)'  <- static -> platt-6, h=5
-ok   slide 14  'our simple model (0.54) stays better'            <- fixed LR h=5
-ok   slide 14  'only 0.02 above our simple model'                <- stack-4 - fixed LR, h=1
-ok   slide 14  'at most 0.04'                                    <- largest used gain 0.043
-ok   slide 14  'the layer stays below a coin flip'               <- platt-6 h=5 AUC 0.481
-ok   slide 14  'could be luck'                                   <- Holm-adjusted p >= 0.05 (asserted on slide 4)
-ok   slide 14  'a monthly up/down shift of all its chances (recalibration)'  <- plain definition with the report's name in brackets
-ok   slide 14  "a small model on top that uses TimesFM's outputs (stacking)"  <- plain definition with the report's name in brackets
-ok   slide 14  'a vote that gives more weight to whichever model did well lately (Hedge)'  <- plain definition with the report's name in brackets
-ok   slide 14  'an alarm that refits when errors jump (drift detector)'  <- plain definition with the report's name in brackets
+--- slide 15 (drift detail)
+ok   slide 15  'the small model on top for tomorrow (0.48 → 0.52)'  <- static -> stack-4, h=1
+ok   slide 15  'the monthly shift for the next 5 days (0.46 → 0.48)'  <- static -> platt-6, h=5
+ok   slide 15  'our simple model (0.54) stays better'            <- fixed LR h=5
+ok   slide 15  'only 0.02 above our simple model'                <- stack-4 - fixed LR, h=1
+ok   slide 15  'at most 0.04'                                    <- largest used gain 0.043
+ok   slide 15  'the layer stays below a coin flip'               <- platt-6 h=5 AUC 0.481
+ok   slide 15  'could be luck'                                   <- Holm-adjusted p >= 0.05 (asserted on slide 4)
+ok   slide 15  'a monthly up/down shift of all its chances (recalibration)'  <- plain definition with the report's name in brackets
+ok   slide 15  "a small model on top that uses TimesFM's outputs (stacking)"  <- plain definition with the report's name in brackets
+ok   slide 15  'a vote that gives more weight to whichever model did well lately (Hedge)'  <- plain definition with the report's name in brackets
+ok   slide 15  'an alarm that refits when errors jump (drift detector)'  <- plain definition with the report's name in brackets
 ok       largest 2015-2018 gain: h1.stack 0.0199, h5.platt 0.0118 (max of their horizon's families)
-ok   slide 14  'the biggest gains on 2015–2018'                  <- see line above
+ok   slide 15  'the biggest gains on 2015–2018'                  <- see line above
 
---- slide 15 (why the drift layer helped; TIMESFM_DRIFT.md section 7, timesfm_drift_why_*.csv)
+--- slide 16 (why the drift layer helped; TIMESFM_DRIFT.md section 7, timesfm_drift_why_*.csv)
 ok       repro.csv present (the 'why' script reproduces the headline AUCs): 4 rows
-ok   slide 15  'Tomorrow (0.48 → 0.52)'                          <- static -> stack-4
-ok   slide 15  'Next 5 days (0.46 → 0.48)'                       <- static -> platt-6
-ok   slide 15  "the layer ignores TimesFM's up/down call"        <- h1_coefs.csv standardised weight on the score -0.003 (about 0); on the width of the price range +0.046 (positive: wider -> more up)
-ok   slide 15  'a wide range = a jumpy market → slightly more up days'  <- positive weight on the width
-ok   slide 15  '(0.506, against 0.520 for the width alone)'      <- h1_single_auc.csv: VIX alone vs width alone, test
+ok   slide 16  'Tomorrow (0.48 → 0.52)'                          <- static -> stack-4
+ok   slide 16  'Next 5 days (0.46 → 0.48)'                       <- static -> platt-6
+ok   slide 16  "the layer ignores TimesFM's up/down call"        <- h1_coefs.csv standardised weight on the score -0.003 (about 0); on the width of the price range +0.046 (positive: wider -> more up)
+ok   slide 16  'a wide range = a jumpy market → slightly more up days'  <- positive weight on the width
+ok   slide 16  '(0.506, against 0.520 for the width alone)'      <- h1_single_auc.csv: VIX alone vs width alone, test
 ok       stack-4 minus an LR on the VIX +0.018 [-0.007, +0.042], includes 0 (so 'not a new skill')
-ok   slide 15  'it never changes which day ranks higher inside a month'  <- h5_decomposition.csv within-block AUC 0.522 for both static and platt-6
-ok   slide 15  'It pushed all of 2022 down'                      <- h5_by_year.csv: 2022 mean offset -0.51, the lowest of all years
-ok   slide 15  'Without 2022 the gain is gone'                   <- h5_robust_years.csv: platt-6 - static AUC +0.022 all years, -0.006 without 2022
-ok   slide 15  '2022 was the one bear year'                      <- 2022 is the only negative-return test year (asserted above)
-ok   slide 15  "Like a teacher shifting a whole class's marks"   <- analogy
-ok   slide 15  'also gets 0.48'                                  <- h5_signals.csv, score minus its trailing-252 mean, no labels, same 21-row schedule as platt-6
-ok   slide 15  'gets the same 0.48'                              <- notes
+ok   slide 16  'it never changes which day ranks higher inside a month'  <- h5_decomposition.csv within-block AUC 0.522 for both static and platt-6
+ok   slide 16  'It pushed all of 2022 down'                      <- h5_by_year.csv: 2022 mean offset -0.51, the lowest of all years
+ok   slide 16  'Without 2022 the gain is gone'                   <- h5_robust_years.csv: platt-6 - static AUC +0.022 all years, -0.006 without 2022
+ok   slide 16  '2022 was the one bear year'                      <- 2022 is the only negative-return test year (asserted above)
+ok   slide 16  "Like a teacher shifting a whole class's marks"   <- analogy
+ok   slide 16  'also gets 0.48'                                  <- h5_signals.csv, score minus its trailing-252 mean, no labels, same 21-row schedule as platt-6
+ok   slide 16  'gets the same 0.48'                              <- notes
 ok       (daily-refreshed no-label version: 0.482; the slide quotes the 21-row-refresh version, same schedule as platt-6)
 ok       figure bars h=1 test AUC: up/down call 0.482, middle price 0.491, width 0.520, VIX 0.506, recent swings 0.507, drift layer 0.524; h=5 gain all years +0.022, without 2022 -0.006
-ok   slide 15  'Exploratory'                                     <- text
-ok   slide 15  'it did not fix the direction call'               <- text
-ok   slide 15  'how jumpy the market is'                         <- text
-ok   slide 15  '2022 bear year'                                  <- text
-ok   slide 15  '[~30 s]'                                         <- text
+ok   slide 16  'Exploratory'                                     <- text
+ok   slide 16  'it did not fix the direction call'               <- text
+ok   slide 16  'how jumpy the market is'                         <- text
+ok   slide 16  '2022 bear year'                                  <- text
+ok   slide 16  '[~30 s]'                                         <- text
 
---- slide 16 (VIX on top of the drift layer; baseline = TimesFM + drift layer)
-ok   slide 16  'Starting point: AUC 0.52 tomorrow, 0.48 next 5 days.'  <- D0 = stack-4 (h=1), platt-6 (h=5)
-ok   slide 16  'tomorrow 0.46–0.52, next 5 days 0.47–0.49'       <- D1-D3 AUC range: h=1 0.463-0.521, h=5 0.474-0.486
-ok   slide 16  'None is clearly better than the starting point'  <- smallest Holm p over the 8 primary tests per horizon: 1.000 (> 0.05)
-ok   slide 16  'VIX taken out of the input: 0.53 tomorrow, 0.48 next 5 days.'  <- D4 = drift layer on the no-VIX forecasts
-ok   slide 16  'Starting point: TimesFM + drift layer'           <- subtitle
-ok   slide 16  "the market's “fear index”"                       <- VIX defined
-ok   slide 16  'Exploratory'                                     <- footnote
-ok   slide 16  '[~15 s]'                                         <- speaker notes length tag
-ok       slide 16 numbers recomputed from timesfm_vixdrift_test_predictions.pkl (D0, D4) and match the levels CSV to 1e-5
+--- slide 17 (VIX on top of the drift layer; baseline = TimesFM + drift layer)
+ok   slide 17  'Starting point: AUC 0.52 tomorrow, 0.48 next 5 days.'  <- D0 = stack-4 (h=1), platt-6 (h=5)
+ok   slide 17  'tomorrow 0.46–0.52, next 5 days 0.47–0.49'       <- D1-D3 AUC range: h=1 0.463-0.521, h=5 0.474-0.486
+ok   slide 17  'None is clearly better than the starting point'  <- smallest Holm p over the 8 primary tests per horizon: 1.000 (> 0.05)
+ok   slide 17  'VIX taken out of the input: 0.53 tomorrow, 0.48 next 5 days.'  <- D4 = drift layer on the no-VIX forecasts
+ok   slide 17  'Starting point: TimesFM + drift layer'           <- subtitle
+ok   slide 17  "the market's “fear index”"                       <- VIX defined
+ok   slide 17  'Exploratory'                                     <- footnote
+ok   slide 17  '[~15 s]'                                         <- speaker notes length tag
+ok       slide 17 numbers recomputed from timesfm_vixdrift_test_predictions.pkl (D0, D4) and match the levels CSV to 1e-5
 
---- slide 17 (bottom line)
-ok   slide 17  'AUC 0.52 tomorrow, 0.48 next 5 days. Our simple model: 0.51 and 0.54.'  <- stack-4, platt-6, fixed LR
-ok   slide 17  'Tomorrow: not clearly different. Next 5 days: worse.'  <- intervals checked on slide 4
-ok   slide 17  '2020 (0.36), 2022 (0.38), 2025 (0.40)'           <- h=5 weak years
+--- slide 18 (bottom line)
+ok   slide 18  'AUC 0.52 tomorrow, 0.48 next 5 days. Our simple model: 0.51 and 0.54.'  <- stack-4, platt-6, fixed LR
+ok   slide 18  'Tomorrow: not clearly different. Next 5 days: worse.'  <- intervals checked on slide 4
+ok   slide 18  '2020 (0.36), 2022 (0.38), 2025 (0.40)'           <- h=5 weak years
+ok   slide 18  "Root cause (exploratory): SPY's own past holds almost no signal, and the small signal between assets is too weak for TimesFM to see."  <- same claim as slide 13's answer (checked there)
 
-checks passed: 158, failed: 0
+checks passed: 174, failed: 0

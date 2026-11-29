@@ -306,7 +306,24 @@ fig_slide("Is the model itself the problem?",
  "Exploratory (after the test); bars show the range that luck alone could give; details in TIMESFM_ROOT_CAUSE.md",
  sub="Analysis of TimesFM alone (before the drift layer), AUC for the next 5 days")
 
-# ---------------------------------------------------------------- 13 TimesFM vs Chronos-2 (TIMESFM_VS_CHRONOS.md)
+# ---------------------------------------------------------------- 13 why TimesFM cannot find the signal (TIMESFM_ROOT_CAUSE.md section 8; TIMESFM_BEHAVIOUR.md sections 1-3)
+fig_slide("Why can't TimesFM find the signal?",
+ "[~25 s] Why can't TimesFM find the signal? First: where is the signal at all? We trained our simple model on one group of features at a time. "
+ "With only SPY's own prices it is a coin flip: 0.50 for tomorrow, 0.49 for the next 5 days. So SPY's own past holds almost nothing. "
+ "The small 5-day edge of our model comes from how SPY moves against other assets, like sectors, bonds and small companies: 0.54 on their own. "
+ "TimesFM gets these other assets too, and it does read them: without them, a quarter of its calls for tomorrow change. But its pushes have no link with what happened next. "
+ "On made-up data we can set how strong a link is. A simple regression finds even a weak link. TimesFM only starts to use a link at about 0.7, far stronger than the real ones at about 0.54. "
+ "So the signal is small, it sits between assets, and it is too weak for TimesFM to see.",
+ "signal_where.png", "Left: dot plot of test AUC for the next 5 days of our simple model trained on SPY prices only, other assets only and all 23 features, and of TimesFM-3, with the range luck could give. Right: line chart on made-up data of the AUC a simple regression and TimesFM-3 get as the link to another series gets stronger, with the strength of real links between assets marked",
+ ["SPY's own past holds almost no signal: our simple model, trained only on SPY's prices, scores 0.50 tomorrow and 0.49 for the next 5 days.",
+  "The small 5-day signal is in how SPY moves against other assets (sectors, bonds, small companies): 0.54 on their own. Without them our model falls from 0.54 to 0.50. It could still be luck.",
+  "TimesFM does read the other assets: without them, 25% of its calls for tomorrow change (19% for 5 days). But its pushes have no link with what happened next, so the score does not improve (tomorrow 0.48 with them, 0.50 without; next 5 days 0.46 and 0.45).",
+  "On made-up data TimesFM needs a much stronger link before it uses it. At strength 0.55 a simple regression gets 0.54 and TimesFM 0.50; at 0.80 TimesFM gets only 0.55."],
+ [("Answer: ", {"bold": True}), ("SPY's own past holds almost no signal, and the small signal between assets is far too weak for TimesFM to see in its 256 days.", {"bold": True, "color": BLUE})],
+ "Exploratory, after the test. Left: our simple model (trained 2008–2018) fed one group of features, tested 2019–2025. Right: one made-up setting (a link with a one-day delay), 3,000 charts per strength. Details: TIMESFM_ROOT_CAUSE.md section 8, TIMESFM_BEHAVIOUR.md sections 1–3",
+ sub="TimesFM alone (no drift layer) · where the signal is, and whether TimesFM can see it", fig_w=6.9, tx=7.55, bw=5.3, bsize=14, bgap=7)
+
+# ---------------------------------------------------------------- 14 TimesFM vs Chronos-2 (TIMESFM_VS_CHRONOS.md)
 fig_slide("TimesFM-3 vs Chronos-2: same skill, different bets",
  "[~25 s] How does TimesFM compare with Chronos-2, the model from our teammate? Both are close to a coin flip. TimesFM scores 0.48 for tomorrow and 0.46 for the next 5 days. Chronos-2 scores 0.48 and 0.48. The difference is not real. "
  "Their daily calls agree on only about half of the days, like two separate coins. TimesFM bets on reversals: after a rise it expects a fall. Chronos-2 bets that the move continues, and it turns gloomy when the market swings a lot. "
@@ -322,7 +339,7 @@ fig_slide("TimesFM-3 vs Chronos-2: same skill, different bets",
  "Exploratory, after the test. Swap test details: TIMESFM_VS_CHRONOS.md, section 7. In the chart, + = moves together, − = moves against. Models used as is; Chronos-2 from the team's chronos branch.",
  sub="TimesFM alone, no drift layer · Chronos-2 is another ready-made forecaster", title_size=30, bsize=14, bgap=8)
 
-# ---------------------------------------------------------------- 14 drift methods (TIMESFM_DRIFT.md)
+# ---------------------------------------------------------------- 15 drift methods (TIMESFM_DRIFT.md)
 fig_slide("The drift layer: four methods compared",
  "[~15 s] Here is the detail behind the drift layer. We tried four ways to correct TimesFM's output. "
  "A monthly up or down shift of all its chances. A small model on top that uses TimesFM's outputs. A vote that gives more weight to whichever model did well lately. And an alarm that refits when errors jump. "
@@ -337,7 +354,7 @@ fig_slide("The drift layer: four methods compared",
  "Settings fixed before the test for each method; the pick between methods used 2015–2018 numbers, but its rule was set after the test; details in TIMESFM_DRIFT.md",
  bsize=14, bgap=7)
 
-# ---------------------------------------------------------------- 15 why the drift layer helped (TIMESFM_DRIFT.md section 7)
+# ---------------------------------------------------------------- 16 why the drift layer helped (TIMESFM_DRIFT.md section 7)
 fig_slide("Why did the drift layer help?",
  "[~30 s] Why did the drift layer raise AUC? Tomorrow first. The layer ignores TimesFM's up or down call. Instead it looks at how wide TimesFM's price range is. A wide range means the model expects a jumpy market. "
  "On jumpy days there are slightly more up days. That is a small effect. And the VIX, the fear index, tells you almost the same: 0.506 against 0.520. So this is not a new skill. "
@@ -353,7 +370,7 @@ fig_slide("Why did the drift layer help?",
  "Exploratory, computed after the test. Dashed line = 0.5 (coin flip). A version with no answers used at all (TimesFM's score minus its own 1-year average) also gets 0.48. Details in TIMESFM_DRIFT.md, section 7",
  sub="TimesFM + drift layer: small model on top (tomorrow), monthly shift (next 5 days)", fig_w=6.8, tx=7.45, bw=5.4, bsize=14, bgap=6)
 
-# ---------------------------------------------------------------- 16 VIX on top of the drift layer (TIMESFM_VIX.md, follow-up section)
+# ---------------------------------------------------------------- 17 VIX on top of the drift layer (TIMESFM_VIX.md, follow-up section)
 fig_slide("Does the VIX help TimesFM?",
  "[~15 s] Does the VIX, the market's fear index, help on top of the drift layer? We start from the same drift layer as in the rest of this talk. We tried four changes. "
  "Refit the layer when the VIX flips between calm and jumpy. Pick the model by VIX regime. Add VIX terms. And take the VIX out of TimesFM's inputs. "
@@ -368,22 +385,25 @@ fig_slide("Does the VIX help TimesFM?",
  "Exploratory: asked after the TimesFM, drift and VIX test results were known; the drift layer was picked by a rule set after its test. Details in TIMESFM_VIX.md",
  sub="Starting point: TimesFM + drift layer; VIX = the market's “fear index”")
 
-# ---------------------------------------------------------------- 17 bottom line
+# ---------------------------------------------------------------- 18 bottom line
 s = new_slide("Bottom line",
- "[~10 s] So: with our drift layer, TimesFM is just above a coin flip for tomorrow and below it for the next 5 days. It is no better than our simple model. The weak years are still the big-fall years. We explained part of 2025. 2020 and 2022 stay open. "
+ "[~14 s] So: with our drift layer, TimesFM is just above a coin flip for tomorrow and below it for the next 5 days. It is no better than our simple model. The weak years are still the big-fall years. We explained part of 2025. 2020 and 2022 stay open. "
  "Two extra checks, both after the test. Against Chronos-2 there is no real difference in skill: the difference is the input, not the model. "
- "And the drift layer works through how jumpy the market is, for tomorrow, and through the 2022 bear year, for the next 5 days. It does not make the up or down call better.")
+ "And the drift layer works through how jumpy the market is, for tomorrow, and through the 2022 bear year, for the next 5 days. It does not make the up or down call better. "
+ "The root cause: SPY's own past holds almost no signal, and the small signal between assets is too weak for TimesFM to see.")
 items = ["TimesFM-3 + drift layer: AUC 0.52 tomorrow, 0.48 next 5 days. Our simple model: 0.51 and 0.54. Tomorrow: not clearly different. Next 5 days: worse.",
          "Calm years: a coin flip. The weak years are still the big-fall years: 2020 (0.36), 2022 (0.38), 2025 (0.40).",
          "Explained: part of TimesFM alone's 2025 (its built-in trend line). Not explained: 2020 and 2022. For tomorrow, the layer's score comes from how wide TimesFM's price range is, not from its up/down call."]
 for i, t in enumerate(items):
-    y = 1.6 + i * 1.7
-    shape(s, MSO_SHAPE.ROUNDED_RECTANGLE, 0.5, y, 12.3, 1.4, CARD, radius=0.12, name=f"Card {i+1}")
-    c = shape(s, MSO_SHAPE.OVAL, 0.85, y + 0.37, 0.66, 0.66, BLUE, name=f"Number {i+1}")
+    y = 1.35 + i * 1.5
+    shape(s, MSO_SHAPE.ROUNDED_RECTANGLE, 0.5, y, 12.3, 1.3, CARD, radius=0.12, name=f"Card {i+1}")
+    c = shape(s, MSO_SHAPE.OVAL, 0.85, y + 0.32, 0.66, 0.66, BLUE, name=f"Number {i+1}")
     shape_text(c, str(i + 1), 22, color=RGBColor(255, 255, 255), bold=True)
-    text(s, 1.85, y + 0.1, 10.6, 1.2, [t], size=20, anchor=MSO_ANCHOR.MIDDLE, name=f"Bullet {i+1}")
+    text(s, 1.85, y + 0.08, 10.6, 1.14, [t], size=20, anchor=MSO_ANCHOR.MIDDLE, name=f"Bullet {i+1}")
 
-text(s, 0.5, 6.62, 11.5, 0.6, [[("Also (exploratory): ", {"bold": True, "color": BLUE}),
+text(s, 0.5, 5.82, 11.5, 0.55, [[("Root cause (exploratory): ", {"bold": True, "color": BLUE}),
+     ("SPY's own past holds almost no signal, and the small signal between assets is too weak for TimesFM to see.", {})]], size=16, name="Root cause line")
+text(s, 0.5, 6.52, 11.5, 0.6, [[("Also (exploratory): ", {"bold": True, "color": BLUE}),
      ("Chronos-2 has the same skill: the difference is the input, not the model. The drift layer works through how jumpy the market is (tomorrow) and the 2022 bear year (next 5 days).", {})]], size=16, name="Extra line")
 
 prs.save(HERE / "timesfm3_slides.pptx")
