@@ -1,0 +1,6 @@
+{
+ "design_file": "timesfm_behaviour_e7_plan.md",
+ "design_sha256": "3c913ed410df0625a1b279bf7e602d0f81c968eb0aae83191df78f2f1e9ab0ed",
+ "locked_utc": "2026-11-26T21:18:07+00:00",
+ "note": "exploratory; locked before any new E7 forecast was generated. The observational facts listed under 'Background facts' were computed from cached E4/E5 forecasts before locking."
+}

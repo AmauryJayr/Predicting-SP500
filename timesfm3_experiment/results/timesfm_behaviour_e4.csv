@@ -1,0 +1,51 @@
+source,h,measure,n,spearman,mean_pup,pct_up_call
+random walk (iid normal),1,last 1-day return,4000,0.1477,0.5002,46.5250
+random walk (iid normal),1,last 5-day return,4000,0.0943,0.5002,46.5250
+random walk (iid normal),1,last 20-day return,4000,-0.0667,0.5002,46.5250
+random walk (iid normal),1,price minus 20-day average,4000,-0.0064,0.5002,46.5250
+random walk (iid normal),1,price minus 256-day average,4000,0.1610,0.5002,46.5250
+random walk (iid normal),5,last 1-day return,4000,0.0668,0.5150,53.3250
+random walk (iid normal),5,last 5-day return,4000,0.0531,0.5150,53.3250
+random walk (iid normal),5,last 20-day return,4000,-0.1083,0.5150,53.3250
+random walk (iid normal),5,price minus 20-day average,4000,-0.0495,0.5150,53.3250
+random walk (iid normal),5,price minus 256-day average,4000,0.1758,0.5150,53.3250
+"random walk (GARCH, volatility clusters)",1,last 1-day return,4000,0.1049,0.5026,48.6250
+"random walk (GARCH, volatility clusters)",1,last 5-day return,4000,-0.0054,0.5026,48.6250
+"random walk (GARCH, volatility clusters)",1,last 20-day return,4000,-0.1117,0.5026,48.6250
+"random walk (GARCH, volatility clusters)",1,price minus 20-day average,4000,-0.0927,0.5026,48.6250
+"random walk (GARCH, volatility clusters)",1,price minus 256-day average,4000,0.0959,0.5026,48.6250
+"random walk (GARCH, volatility clusters)",5,last 1-day return,4000,0.0029,0.5166,54.0000
+"random walk (GARCH, volatility clusters)",5,last 5-day return,4000,-0.0897,0.5166,54.0000
+"random walk (GARCH, volatility clusters)",5,last 20-day return,4000,-0.1595,0.5166,54.0000
+"random walk (GARCH, volatility clusters)",5,price minus 20-day average,4000,-0.1647,0.5166,54.0000
+"random walk (GARCH, volatility clusters)",5,price minus 256-day average,4000,0.0922,0.5166,54.0000
+random walk (shuffled real SPY days),1,last 1-day return,4000,0.0020,0.5150,56.3750
+random walk (shuffled real SPY days),1,last 5-day return,4000,-0.1271,0.5150,56.3750
+random walk (shuffled real SPY days),1,last 20-day return,4000,-0.1920,0.5150,56.3750
+random walk (shuffled real SPY days),1,price minus 20-day average,4000,-0.2139,0.5150,56.3750
+random walk (shuffled real SPY days),1,price minus 256-day average,4000,0.0923,0.5150,56.3750
+random walk (shuffled real SPY days),5,last 1-day return,4000,-0.0061,0.5352,63.0750
+random walk (shuffled real SPY days),5,last 5-day return,4000,-0.1471,0.5352,63.0750
+random walk (shuffled real SPY days),5,last 20-day return,4000,-0.2031,0.5352,63.0750
+random walk (shuffled real SPY days),5,price minus 20-day average,4000,-0.2287,0.5352,63.0750
+random walk (shuffled real SPY days),5,price minus 256-day average,4000,0.2056,0.5352,63.0750
+"real SPY, test days 2019-2025",1,last 1-day return,1759,-0.0313,0.5476,69.4713
+"real SPY, test days 2019-2025",1,last 5-day return,1759,-0.2972,0.5476,69.4713
+"real SPY, test days 2019-2025",1,last 20-day return,1759,-0.4478,0.5476,69.4713
+"real SPY, test days 2019-2025",1,price minus 20-day average,1759,-0.4489,0.5476,69.4713
+"real SPY, test days 2019-2025",1,price minus 256-day average,1759,0.1332,0.5476,69.4713
+"real SPY, test days 2019-2025",5,last 1-day return,1759,-0.1102,0.5825,71.5748
+"real SPY, test days 2019-2025",5,last 5-day return,1759,-0.3072,0.5825,71.5748
+"real SPY, test days 2019-2025",5,last 20-day return,1759,-0.4293,0.5825,71.5748
+"real SPY, test days 2019-2025",5,price minus 20-day average,1759,-0.4445,0.5825,71.5748
+"real SPY, test days 2019-2025",5,price minus 256-day average,1759,0.2316,0.5825,71.5748
+"real SPY, all cached days",1,last 1-day return,1510,-0.1525,0.5549,75.8940
+"real SPY, all cached days",1,last 5-day return,1510,-0.3371,0.5549,75.8940
+"real SPY, all cached days",1,last 20-day return,1510,-0.5097,0.5549,75.8940
+"real SPY, all cached days",1,price minus 20-day average,1510,-0.5113,0.5549,75.8940
+"real SPY, all cached days",1,price minus 256-day average,1510,-0.0874,0.5549,75.8940
+"real SPY, all cached days",5,last 1-day return,1510,-0.1329,0.6024,80.1987
+"real SPY, all cached days",5,last 5-day return,1510,-0.3292,0.6024,80.1987
+"real SPY, all cached days",5,last 20-day return,1510,-0.5016,0.6024,80.1987
+"real SPY, all cached days",5,price minus 20-day average,1510,-0.5072,0.6024,80.1987
+"real SPY, all cached days",5,price minus 256-day average,1510,-0.0170,0.6024,80.1987

@@ -1,0 +1,91 @@
+family,h,part,measure,spearman,mean_pup,share_line_applied,max_resid_QminusN_const
+iid normal,1,official,last 1-day return,0.1477,0.5002,0.2278,0.0000
+iid normal,1,official,last 5-day return,0.0943,0.5002,0.2278,0.0000
+iid normal,1,official,last 20-day return,-0.0667,0.5002,0.2278,0.0000
+iid normal,1,official,price minus 20-day average,-0.0064,0.5002,0.2278,0.0000
+iid normal,1,official,price minus 256-day average,0.1610,0.5002,0.2278,0.0000
+iid normal,1,network only,last 1-day return,0.1553,0.4944,0.2278,0.0000
+iid normal,1,network only,last 5-day return,0.0911,0.4944,0.2278,0.0000
+iid normal,1,network only,last 20-day return,-0.1063,0.4944,0.2278,0.0000
+iid normal,1,network only,price minus 20-day average,-0.0303,0.4944,0.2278,0.0000
+iid normal,1,network only,price minus 256-day average,-0.0338,0.4944,0.2278,0.0000
+iid normal,1,trend-line slope only,last 1-day return,-0.0081,0.5058,0.2278,0.0000
+iid normal,1,trend-line slope only,last 5-day return,0.0040,0.5058,0.2278,0.0000
+iid normal,1,trend-line slope only,last 20-day return,0.0572,0.5058,0.2278,0.0000
+iid normal,1,trend-line slope only,price minus 20-day average,0.0225,0.5058,0.2278,0.0000
+iid normal,1,trend-line slope only,price minus 256-day average,0.6024,0.5058,0.2278,0.0000
+iid normal,5,official,last 1-day return,0.0668,0.5150,0.2278,0.0000
+iid normal,5,official,last 5-day return,0.0531,0.5150,0.2278,0.0000
+iid normal,5,official,last 20-day return,-0.1083,0.5150,0.2278,0.0000
+iid normal,5,official,price minus 20-day average,-0.0495,0.5150,0.2278,0.0000
+iid normal,5,official,price minus 256-day average,0.1758,0.5150,0.2278,0.0000
+iid normal,5,network only,last 1-day return,0.0692,0.5029,0.2278,0.0000
+iid normal,5,network only,last 5-day return,0.0475,0.5029,0.2278,0.0000
+iid normal,5,network only,last 20-day return,-0.1698,0.5029,0.2278,0.0000
+iid normal,5,network only,price minus 20-day average,-0.0879,0.5029,0.2278,0.0000
+iid normal,5,network only,price minus 256-day average,-0.0653,0.5029,0.2278,0.0000
+iid normal,5,trend-line slope only,last 1-day return,-0.0074,0.5129,0.2278,0.0000
+iid normal,5,trend-line slope only,last 5-day return,0.0059,0.5129,0.2278,0.0000
+iid normal,5,trend-line slope only,last 20-day return,0.0598,0.5129,0.2278,0.0000
+iid normal,5,trend-line slope only,price minus 20-day average,0.0252,0.5129,0.2278,0.0000
+iid normal,5,trend-line slope only,price minus 256-day average,0.6039,0.5129,0.2278,0.0000
+GARCH,1,official,last 1-day return,0.1049,0.5026,0.2223,0.0000
+GARCH,1,official,last 5-day return,-0.0054,0.5026,0.2223,0.0000
+GARCH,1,official,last 20-day return,-0.1117,0.5026,0.2223,0.0000
+GARCH,1,official,price minus 20-day average,-0.0927,0.5026,0.2223,0.0000
+GARCH,1,official,price minus 256-day average,0.0959,0.5026,0.2223,0.0000
+GARCH,1,network only,last 1-day return,0.1079,0.4941,0.2223,0.0000
+GARCH,1,network only,last 5-day return,-0.0096,0.4941,0.2223,0.0000
+GARCH,1,network only,last 20-day return,-0.1594,0.4941,0.2223,0.0000
+GARCH,1,network only,price minus 20-day average,-0.1253,0.4941,0.2223,0.0000
+GARCH,1,network only,price minus 256-day average,-0.1131,0.4941,0.2223,0.0000
+GARCH,1,trend-line slope only,last 1-day return,0.0030,0.5086,0.2223,0.0000
+GARCH,1,trend-line slope only,last 5-day return,-0.0066,0.5086,0.2223,0.0000
+GARCH,1,trend-line slope only,last 20-day return,0.0859,0.5086,0.2223,0.0000
+GARCH,1,trend-line slope only,price minus 20-day average,0.0448,0.5086,0.2223,0.0000
+GARCH,1,trend-line slope only,price minus 256-day average,0.5592,0.5086,0.2223,0.0000
+GARCH,5,official,last 1-day return,0.0029,0.5166,0.2223,0.0000
+GARCH,5,official,last 5-day return,-0.0897,0.5166,0.2223,0.0000
+GARCH,5,official,last 20-day return,-0.1595,0.5166,0.2223,0.0000
+GARCH,5,official,price minus 20-day average,-0.1647,0.5166,0.2223,0.0000
+GARCH,5,official,price minus 256-day average,0.0922,0.5166,0.2223,0.0000
+GARCH,5,network only,last 1-day return,-0.0010,0.4995,0.2223,0.0000
+GARCH,5,network only,last 5-day return,-0.1047,0.4995,0.2223,0.0000
+GARCH,5,network only,last 20-day return,-0.2358,0.4995,0.2223,0.0000
+GARCH,5,network only,price minus 20-day average,-0.2225,0.4995,0.2223,0.0000
+GARCH,5,network only,price minus 256-day average,-0.1722,0.4995,0.2223,0.0000
+GARCH,5,trend-line slope only,last 1-day return,0.0037,0.5180,0.2223,0.0000
+GARCH,5,trend-line slope only,last 5-day return,-0.0045,0.5180,0.2223,0.0000
+GARCH,5,trend-line slope only,last 20-day return,0.0880,0.5180,0.2223,0.0000
+GARCH,5,trend-line slope only,price minus 20-day average,0.0471,0.5180,0.2223,0.0000
+GARCH,5,trend-line slope only,price minus 256-day average,0.5596,0.5180,0.2223,0.0000
+shuffled real days,1,official,last 1-day return,0.0020,0.5150,0.2288,0.0000
+shuffled real days,1,official,last 5-day return,-0.1271,0.5150,0.2288,0.0000
+shuffled real days,1,official,last 20-day return,-0.1920,0.5150,0.2288,0.0000
+shuffled real days,1,official,price minus 20-day average,-0.2139,0.5150,0.2288,0.0000
+shuffled real days,1,official,price minus 256-day average,0.0923,0.5150,0.2288,0.0000
+shuffled real days,1,network only,last 1-day return,-0.0139,0.5061,0.2288,0.0000
+shuffled real days,1,network only,last 5-day return,-0.1452,0.5061,0.2288,0.0000
+shuffled real days,1,network only,last 20-day return,-0.2441,0.5061,0.2288,0.0000
+shuffled real days,1,network only,price minus 20-day average,-0.2570,0.5061,0.2288,0.0000
+shuffled real days,1,network only,price minus 256-day average,-0.1692,0.5061,0.2288,0.0000
+shuffled real days,1,trend-line slope only,last 1-day return,0.0149,0.5091,0.2288,0.0000
+shuffled real days,1,trend-line slope only,last 5-day return,0.0045,0.5091,0.2288,0.0000
+shuffled real days,1,trend-line slope only,last 20-day return,0.0721,0.5091,0.2288,0.0000
+shuffled real days,1,trend-line slope only,price minus 20-day average,0.0469,0.5091,0.2288,0.0000
+shuffled real days,1,trend-line slope only,price minus 256-day average,0.6015,0.5091,0.2288,0.0000
+shuffled real days,5,official,last 1-day return,-0.0061,0.5352,0.2288,0.0000
+shuffled real days,5,official,last 5-day return,-0.1471,0.5352,0.2288,0.0000
+shuffled real days,5,official,last 20-day return,-0.2031,0.5352,0.2288,0.0000
+shuffled real days,5,official,price minus 20-day average,-0.2287,0.5352,0.2288,0.0000
+shuffled real days,5,official,price minus 256-day average,0.2056,0.5352,0.2288,0.0000
+shuffled real days,5,network only,last 1-day return,-0.0211,0.5186,0.2288,0.0000
+shuffled real days,5,network only,last 5-day return,-0.1811,0.5186,0.2288,0.0000
+shuffled real days,5,network only,last 20-day return,-0.2911,0.5186,0.2288,0.0000
+shuffled real days,5,network only,price minus 20-day average,-0.3056,0.5186,0.2288,0.0000
+shuffled real days,5,network only,price minus 256-day average,-0.1133,0.5186,0.2288,0.0000
+shuffled real days,5,trend-line slope only,last 1-day return,0.0137,0.5172,0.2288,0.0000
+shuffled real days,5,trend-line slope only,last 5-day return,0.0044,0.5172,0.2288,0.0000
+shuffled real days,5,trend-line slope only,last 20-day return,0.0732,0.5172,0.2288,0.0000
+shuffled real days,5,trend-line slope only,price minus 20-day average,0.0475,0.5172,0.2288,0.0000
+shuffled real days,5,trend-line slope only,price minus 256-day average,0.6023,0.5172,0.2288,0.0000

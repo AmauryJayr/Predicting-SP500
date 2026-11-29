@@ -1,0 +1,57 @@
+background,kind,vr_bin,n,value,lo,hi,vr20_median
+real,all,all,1500,-0.3809,,,0.6427
+real,lean(low-VR half) - lean(high-VR half),all,1500,0.0071,-0.1097,0.1106,0.6427
+real,lean within VR bin,0-0.45,280,-0.3892,-0.5554,-0.2243,0.3832
+real,lean within VR bin,0.45-0.65,483,-0.3617,-0.4729,-0.2469,0.5456
+real,lean within VR bin,0.65-0.85,342,-0.3838,-0.5232,-0.2335,0.7302
+real,lean within VR bin,0.85-1.1,257,-0.4190,-0.5520,-0.2774,0.9730
+real,lean within VR bin,1.1-inf,138,-0.3531,-0.4850,-0.1827,1.2601
+mirror,all,all,1500,-0.3669,,,0.6427
+mirror,lean(low-VR half) - lean(high-VR half),all,1500,0.0226,-0.1315,0.1368,0.6427
+mirror,lean within VR bin,0-0.45,280,-0.3914,-0.6576,-0.1072,0.3832
+mirror,lean within VR bin,0.45-0.65,483,-0.3478,-0.5395,-0.1285,0.5456
+mirror,lean within VR bin,0.65-0.85,342,-0.3452,-0.5570,-0.0882,0.7302
+mirror,lean within VR bin,0.85-1.1,257,-0.4482,-0.5871,-0.2861,0.9730
+mirror,lean within VR bin,1.1-inf,138,-0.3203,-0.4545,-0.1213,1.2601
+reverse,all,all,1500,-0.3651,,,0.6473
+reverse,lean(low-VR half) - lean(high-VR half),all,1500,-0.0680,-0.2153,0.0760,0.6473
+reverse,lean within VR bin,0-0.45,283,-0.4282,-0.6874,-0.1854,0.3760
+reverse,lean within VR bin,0.45-0.65,473,-0.3707,-0.5641,-0.1782,0.5482
+reverse,lean within VR bin,0.65-0.85,354,-0.3789,-0.5793,-0.2017,0.7359
+reverse,lean within VR bin,0.85-1.1,253,-0.2552,-0.4287,-0.0805,0.9715
+reverse,lean within VR bin,1.1-inf,137,-0.3353,-0.5095,-0.1832,1.2298
+block20,all,all,1500,-0.3287,,,0.6715
+block20,lean(low-VR half) - lean(high-VR half),all,1500,-0.1282,-0.2392,-0.0183,0.6715
+block20,lean within VR bin,0-0.45,278,-0.4227,-0.5852,-0.3224,0.3732
+block20,lean within VR bin,0.45-0.65,427,-0.3641,-0.4789,-0.2524,0.5599
+block20,lean within VR bin,0.65-0.85,356,-0.2730,-0.3837,-0.1757,0.7433
+block20,lean within VR bin,0.85-1.1,250,-0.2674,-0.3614,-0.1995,0.9605
+block20,lean within VR bin,1.1-inf,189,-0.2299,-0.4172,-0.0427,1.2825
+detrend,all,all,1500,-0.4811,,,0.6427
+detrend,lean(low-VR half) - lean(high-VR half),all,1500,-0.0178,-0.1273,0.0996,0.6427
+detrend,lean within VR bin,0-0.45,280,-0.4840,-0.7066,-0.2116,0.3832
+detrend,lean within VR bin,0.45-0.65,483,-0.4870,-0.6177,-0.2805,0.5456
+detrend,lean within VR bin,0.65-0.85,342,-0.4557,-0.6097,-0.2499,0.7302
+detrend,lean within VR bin,0.85-1.1,257,-0.5187,-0.6425,-0.3724,0.9730
+detrend,lean within VR bin,1.1-inf,138,-0.4724,-0.6011,-0.2643,1.2601
+shuffle,all,all,1500,-0.2477,,,0.9221
+shuffle,lean(low-VR half) - lean(high-VR half),all,1500,-0.2569,-0.3706,-0.1250,0.9221
+shuffle,lean within VR bin,0-0.45,103,-0.5777,-0.7022,-0.4214,0.3548
+shuffle,lean within VR bin,0.45-0.65,232,-0.4154,-0.4964,-0.3422,0.5587
+shuffle,lean within VR bin,0.65-0.85,313,-0.3229,-0.4417,-0.1579,0.7527
+shuffle,lean within VR bin,0.85-1.1,342,-0.2415,-0.3349,-0.1672,0.9777
+shuffle,lean within VR bin,1.1-inf,510,-0.0418,-0.1418,0.0503,1.3731
+iid,all,all,1500,-0.1077,,,0.9140
+iid,lean(low-VR half) - lean(high-VR half),all,1500,-0.4124,-0.4883,-0.3125,0.9140
+iid,lean within VR bin,0-0.45,104,-0.4190,-0.5917,-0.2686,0.3671
+iid,lean within VR bin,0.45-0.65,262,-0.2789,-0.3590,-0.2167,0.5639
+iid,lean within VR bin,0.65-0.85,281,-0.2758,-0.3940,-0.1685,0.7386
+iid,lean within VR bin,0.85-1.1,332,0.0535,-0.0571,0.1486,0.9634
+iid,lean within VR bin,1.1-inf,521,0.0935,0.0286,0.1553,1.3603
+signflip,all,all,1500,-0.0847,,,0.9274
+signflip,lean(low-VR half) - lean(high-VR half),all,1500,-0.2208,-0.2963,-0.1548,0.9274
+signflip,lean within VR bin,0-0.45,172,-0.3293,-0.4458,-0.2045,0.3448
+signflip,lean within VR bin,0.45-0.65,239,-0.1650,-0.3321,-0.0001,0.5461
+signflip,lean within VR bin,0.65-0.85,241,-0.1424,-0.2761,0.0120,0.7475
+signflip,lean within VR bin,0.85-1.1,304,-0.0552,-0.1575,0.0294,0.9658
+signflip,lean within VR bin,1.1-inf,544,0.0695,-0.0718,0.2134,1.4050

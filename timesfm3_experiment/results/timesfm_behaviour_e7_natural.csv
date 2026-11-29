@@ -1,0 +1,145 @@
+background,h,measure,value,lo,hi,diff_vs_real,diff_lo,diff_hi,share_gap_closed,share_lo,share_hi
+real,1,"Spearman, last 20-day return",-0.4194,-0.5193,-0.3176,,,,,,
+real,1,"Spearman, last 5-day return",-0.3340,-0.4319,-0.2495,,,,,,
+real,1,"slope, points per 1 sd of 20-day move",-3.0720,-4.1888,-2.2668,,,,,,
+real,1,"network-only Spearman, 20-day",-0.4956,-0.6089,-0.3595,,,,,,
+real,1,"trend-line-only Spearman, 20-day",0.1201,-0.0105,0.2823,,,,,,
+real,1,"network-only Spearman, 5-day",-0.3892,-0.4712,-0.3104,,,,,,
+real,1,"trend-line-only Spearman, 5-day",0.0750,0.0243,0.1398,,,,,,
+real,1,"mean P(up), points",54.5205,52.9733,55.9123,,,,,,
+shuffle,1,"Spearman, last 20-day return",-0.2005,-0.2546,-0.1389,0.2189,0.0857,0.3253,1.0000,1.0000,1.0000
+shuffle,1,"Spearman, last 5-day return",-0.0488,-0.0873,-0.0090,0.2853,0.1878,0.3950,,,
+shuffle,1,"slope, points per 1 sd of 20-day move",-1.1436,-1.5187,-0.8269,1.9284,1.2832,2.8185,1.0000,1.0000,1.0000
+shuffle,1,"network-only Spearman, 20-day",-0.2054,-0.2483,-0.1595,,,,,,
+shuffle,1,"trend-line-only Spearman, 20-day",-0.0641,-0.1548,-0.0013,,,,,,
+shuffle,1,"network-only Spearman, 5-day",-0.0462,-0.0783,-0.0119,,,,,,
+shuffle,1,"trend-line-only Spearman, 5-day",-0.0355,-0.0647,-0.0058,,,,,,
+shuffle,1,"mean P(up), points",51.9058,50.8039,53.2197,,,,,,
+iid,1,"Spearman, last 20-day return",-0.0974,-0.1240,-0.0767,0.3220,0.2147,0.4096,1.4708,1.1618,2.6219
+iid,1,"Spearman, last 5-day return",0.0323,-0.0327,0.0841,0.3664,0.2737,0.4755,,,
+iid,1,"slope, points per 1 sd of 20-day move",-0.4308,-0.7796,-0.1750,2.6412,1.8708,3.6184,1.3697,1.1596,1.7121
+iid,1,"network-only Spearman, 20-day",-0.2010,-0.2381,-0.1686,,,,,,
+iid,1,"trend-line-only Spearman, 20-day",0.1294,0.0683,0.1781,,,,,,
+iid,1,"network-only Spearman, 5-day",0.0064,-0.0570,0.0642,,,,,,
+iid,1,"trend-line-only Spearman, 5-day",0.0475,-0.0132,0.1009,,,,,,
+iid,1,"mean P(up), points",51.2771,50.3511,52.2332,,,,,,
+signflip,1,"Spearman, last 20-day return",-0.0729,-0.1581,0.0014,0.3465,0.2477,0.4485,1.5826,1.0918,3.3470
+signflip,1,"Spearman, last 5-day return",-0.0308,-0.0771,0.0071,0.3033,0.2250,0.3999,,,
+signflip,1,"slope, points per 1 sd of 20-day move",-0.2872,-0.8681,0.2409,2.7848,2.0441,3.8729,1.4441,1.1249,1.9439
+signflip,1,"network-only Spearman, 20-day",-0.2122,-0.2685,-0.1541,,,,,,
+signflip,1,"trend-line-only Spearman, 20-day",0.1764,0.1135,0.2284,,,,,,
+signflip,1,"network-only Spearman, 5-day",-0.0896,-0.1297,-0.0486,,,,,,
+signflip,1,"trend-line-only Spearman, 5-day",0.0698,0.0374,0.1023,,,,,,
+signflip,1,"mean P(up), points",52.1739,50.8965,53.3986,,,,,,
+mirror,1,"Spearman, last 20-day return",-0.3879,-0.5236,-0.2349,0.0316,-0.0879,0.1441,0.1441,-0.4544,0.8889
+mirror,1,"Spearman, last 5-day return",-0.3340,-0.4187,-0.2661,0.0001,-0.0811,0.0843,,,
+mirror,1,"slope, points per 1 sd of 20-day move",-4.1647,-5.9302,-2.7547,-1.0927,-2.7271,0.4255,-0.5667,-1.7705,0.2076
+mirror,1,"network-only Spearman, 20-day",-0.4535,-0.5664,-0.3271,,,,,,
+mirror,1,"trend-line-only Spearman, 20-day",0.0167,-0.1576,0.1594,,,,,,
+mirror,1,"network-only Spearman, 5-day",-0.3779,-0.4653,-0.3015,,,,,,
+mirror,1,"trend-line-only Spearman, 5-day",-0.0115,-0.1097,0.0671,,,,,,
+mirror,1,"mean P(up), points",48.6493,46.7159,51.0525,,,,,,
+reverse,1,"Spearman, last 20-day return",-0.3726,-0.5266,-0.2618,0.0468,-0.0467,0.1352,0.2137,-0.2900,0.6934
+reverse,1,"Spearman, last 5-day return",-0.3596,-0.4575,-0.2889,-0.0256,-0.0763,0.0318,,,
+reverse,1,"slope, points per 1 sd of 20-day move",-3.3789,-4.7513,-2.3583,-0.3069,-1.7171,1.0114,-0.1591,-1.0494,0.4379
+reverse,1,"network-only Spearman, 20-day",-0.3976,-0.5298,-0.2850,,,,,,
+reverse,1,"trend-line-only Spearman, 20-day",-0.0290,-0.2216,0.1044,,,,,,
+reverse,1,"network-only Spearman, 5-day",-0.3687,-0.4548,-0.2945,,,,,,
+reverse,1,"trend-line-only Spearman, 5-day",-0.0701,-0.1568,0.0001,,,,,,
+reverse,1,"mean P(up), points",50.7778,49.3330,52.2182,,,,,,
+block20,1,"Spearman, last 20-day return",-0.3594,-0.4265,-0.3068,0.0600,-0.0675,0.1664,0.2741,-0.6847,0.5743
+block20,1,"Spearman, last 5-day return",-0.3181,-0.4031,-0.2461,0.0159,-0.0729,0.0928,,,
+block20,1,"slope, points per 1 sd of 20-day move",-3.3941,-4.1256,-2.8331,-0.3221,-1.3356,0.8097,-0.1670,-0.9306,0.3019
+block20,1,"network-only Spearman, 20-day",-0.4187,-0.4678,-0.3746,,,,,,
+block20,1,"trend-line-only Spearman, 20-day",0.0250,-0.0570,0.0918,,,,,,
+block20,1,"network-only Spearman, 5-day",-0.3585,-0.4423,-0.2818,,,,,,
+block20,1,"trend-line-only Spearman, 5-day",-0.0014,-0.0608,0.0558,,,,,,
+block20,1,"mean P(up), points",53.2171,52.0059,54.6200,,,,,,
+rescale,1,"Spearman, last 20-day return",-0.4110,-0.5091,-0.2992,0.0084,-0.0191,0.0322,0.0384,-0.1038,0.2083
+rescale,1,"Spearman, last 5-day return",-0.3298,-0.4259,-0.2408,0.0042,-0.0137,0.0205,,,
+rescale,1,"slope, points per 1 sd of 20-day move",-3.0719,-4.1887,-2.2668,0.0000,-0.0000,0.0001,0.0000,-0.0000,0.0001
+rescale,1,"network-only Spearman, 20-day",-0.5457,-0.6275,-0.4279,,,,,,
+rescale,1,"trend-line-only Spearman, 20-day",0.2647,0.0958,0.4005,,,,,,
+rescale,1,"network-only Spearman, 5-day",-0.4113,-0.4996,-0.3235,,,,,,
+rescale,1,"trend-line-only Spearman, 5-day",0.1487,0.0625,0.2206,,,,,,
+rescale,1,"mean P(up), points",54.5205,52.9732,55.9123,,,,,,
+detrend,1,"Spearman, last 20-day return",-0.4724,-0.5890,-0.3327,-0.0530,-0.0949,-0.0030,-0.2420,-0.5935,-0.0163
+detrend,1,"Spearman, last 5-day return",-0.3821,-0.4463,-0.3216,-0.0480,-0.1013,0.0070,,,
+detrend,1,"slope, points per 1 sd of 20-day move",-4.4345,-5.7820,-3.4957,-1.3625,-2.0685,-0.6377,-0.7066,-1.3147,-0.3048
+detrend,1,"network-only Spearman, 20-day",-0.4689,-0.5856,-0.3287,,,,,,
+detrend,1,"trend-line-only Spearman, 20-day",-0.1775,-0.2368,-0.1040,,,,,,
+detrend,1,"network-only Spearman, 5-day",-0.3781,-0.4430,-0.3179,,,,,,
+detrend,1,"trend-line-only Spearman, 5-day",-0.1467,-0.1989,-0.0871,,,,,,
+detrend,1,"mean P(up), points",51.6747,50.4711,52.7670,,,,,,
+real,5,"Spearman, last 20-day return",-0.3809,-0.4904,-0.2805,,,,,,
+real,5,"Spearman, last 5-day return",-0.3223,-0.4013,-0.2576,,,,,,
+real,5,"slope, points per 1 sd of 20-day move",-4.1020,-5.8920,-2.7097,,,,,,
+real,5,"network-only Spearman, 20-day",-0.5138,-0.6414,-0.3612,,,,,,
+real,5,"trend-line-only Spearman, 20-day",0.1172,-0.0091,0.2760,,,,,,
+real,5,"network-only Spearman, 5-day",-0.4159,-0.4838,-0.3586,,,,,,
+real,5,"trend-line-only Spearman, 5-day",0.0703,0.0200,0.1305,,,,,,
+real,5,"mean P(up), points",57.8429,54.7225,60.5963,,,,,,
+shuffle,5,"Spearman, last 20-day return",-0.2477,-0.3047,-0.1852,0.1332,0.0189,0.2365,1.0000,1.0000,1.0000
+shuffle,5,"Spearman, last 5-day return",-0.1046,-0.1577,-0.0554,0.2177,0.1432,0.3070,,,
+shuffle,5,"slope, points per 1 sd of 20-day move",-2.3230,-3.0181,-1.6365,1.7790,0.8478,3.0650,1.0000,1.0000,1.0000
+shuffle,5,"network-only Spearman, 20-day",-0.2765,-0.3135,-0.2332,,,,,,
+shuffle,5,"trend-line-only Spearman, 20-day",-0.0553,-0.1392,0.0075,,,,,,
+shuffle,5,"network-only Spearman, 5-day",-0.1068,-0.1614,-0.0620,,,,,,
+shuffle,5,"trend-line-only Spearman, 5-day",-0.0311,-0.0605,0.0011,,,,,,
+shuffle,5,"mean P(up), points",54.5284,52.3804,56.9279,,,,,,
+iid,5,"Spearman, last 20-day return",-0.1077,-0.1475,-0.0785,0.2731,0.1852,0.3574,2.0508,1.3841,6.9625
+iid,5,"Spearman, last 5-day return",0.0184,-0.0416,0.0637,0.3407,0.2589,0.4397,,,
+iid,5,"slope, points per 1 sd of 20-day move",-0.9550,-1.5353,-0.5109,3.1470,2.1281,4.5726,1.7690,1.4032,2.7039
+iid,5,"network-only Spearman, 20-day",-0.2413,-0.2763,-0.2096,,,,,,
+iid,5,"trend-line-only Spearman, 20-day",0.1358,0.0796,0.1825,,,,,,
+iid,5,"network-only Spearman, 5-day",-0.0218,-0.0703,0.0229,,,,,,
+iid,5,"trend-line-only Spearman, 5-day",0.0525,-0.0058,0.1060,,,,,,
+iid,5,"mean P(up), points",54.0231,52.2290,55.9471,,,,,,
+signflip,5,"Spearman, last 20-day return",-0.0847,-0.1977,0.0233,0.2961,0.2085,0.4009,2.2238,1.2842,9.4148
+signflip,5,"Spearman, last 5-day return",-0.0810,-0.1433,-0.0237,0.2413,0.1782,0.3191,,,
+signflip,5,"slope, points per 1 sd of 20-day move",-0.7675,-1.8824,0.2881,3.3345,2.2759,4.8351,1.8744,1.3068,3.2920
+signflip,5,"network-only Spearman, 20-day",-0.2830,-0.3577,-0.2045,,,,,,
+signflip,5,"trend-line-only Spearman, 20-day",0.1802,0.1181,0.2326,,,,,,
+signflip,5,"network-only Spearman, 5-day",-0.1819,-0.2452,-0.1284,,,,,,
+signflip,5,"trend-line-only Spearman, 5-day",0.0713,0.0386,0.1049,,,,,,
+signflip,5,"mean P(up), points",55.3618,52.8387,57.9265,,,,,,
+mirror,5,"Spearman, last 20-day return",-0.3669,-0.5345,-0.1652,0.0139,-0.1091,0.1549,0.1046,-0.8702,2.6796
+mirror,5,"Spearman, last 5-day return",-0.2998,-0.4036,-0.1971,0.0226,-0.0576,0.1207,,,
+mirror,5,"slope, points per 1 sd of 20-day move",-6.5396,-9.7136,-3.6057,-2.4376,-5.0847,0.0810,-1.3702,-3.7106,0.0409
+mirror,5,"network-only Spearman, 20-day",-0.4681,-0.6063,-0.2881,,,,,,
+mirror,5,"trend-line-only Spearman, 20-day",0.0183,-0.1546,0.1605,,,,,,
+mirror,5,"network-only Spearman, 5-day",-0.3618,-0.4535,-0.2817,,,,,,
+mirror,5,"trend-line-only Spearman, 5-day",-0.0069,-0.1034,0.0697,,,,,,
+mirror,5,"mean P(up), points",51.0342,47.2323,55.9220,,,,,,
+reverse,5,"Spearman, last 20-day return",-0.3651,-0.5728,-0.2055,0.0158,-0.0981,0.1304,0.1187,-0.6536,2.2947
+reverse,5,"Spearman, last 5-day return",-0.3347,-0.4298,-0.2601,-0.0123,-0.0500,0.0284,,,
+reverse,5,"slope, points per 1 sd of 20-day move",-5.3365,-8.2555,-3.0589,-1.2345,-3.7311,1.1735,-0.6939,-3.0317,0.6592
+reverse,5,"network-only Spearman, 20-day",-0.3988,-0.5689,-0.2152,,,,,,
+reverse,5,"trend-line-only Spearman, 20-day",-0.0198,-0.2087,0.1140,,,,,,
+reverse,5,"network-only Spearman, 5-day",-0.3423,-0.4225,-0.2747,,,,,,
+reverse,5,"trend-line-only Spearman, 5-day",-0.0607,-0.1389,0.0035,,,,,,
+reverse,5,"mean P(up), points",54.6709,51.6952,57.6268,,,,,,
+block20,5,"Spearman, last 20-day return",-0.3287,-0.4197,-0.2612,0.0522,-0.0464,0.1450,0.3919,-0.9220,0.9531
+block20,5,"Spearman, last 5-day return",-0.3064,-0.4028,-0.2237,0.0159,-0.0592,0.0965,,,
+block20,5,"slope, points per 1 sd of 20-day move",-4.5031,-5.8480,-3.3099,-0.4011,-1.6849,1.0536,-0.2255,-1.6785,0.4077
+block20,5,"network-only Spearman, 20-day",-0.4190,-0.4922,-0.3521,,,,,,
+block20,5,"trend-line-only Spearman, 20-day",0.0226,-0.0579,0.0875,,,,,,
+block20,5,"network-only Spearman, 5-day",-0.3760,-0.4656,-0.2985,,,,,,
+block20,5,"trend-line-only Spearman, 5-day",-0.0040,-0.0638,0.0529,,,,,,
+block20,5,"mean P(up), points",55.6306,53.2442,58.5183,,,,,,
+rescale,5,"Spearman, last 20-day return",-0.3474,-0.4570,-0.2455,0.0334,-0.0110,0.0839,0.2511,-0.1549,1.1192
+rescale,5,"Spearman, last 5-day return",-0.3063,-0.3870,-0.2373,0.0160,-0.0124,0.0465,,,
+rescale,5,"slope, points per 1 sd of 20-day move",-4.1020,-5.8920,-2.7097,0.0000,-0.0000,0.0001,0.0000,-0.0000,0.0000
+rescale,5,"network-only Spearman, 20-day",-0.5656,-0.6575,-0.4536,,,,,,
+rescale,5,"trend-line-only Spearman, 20-day",0.2634,0.0957,0.4010,,,,,,
+rescale,5,"network-only Spearman, 5-day",-0.4382,-0.5057,-0.3780,,,,,,
+rescale,5,"trend-line-only Spearman, 5-day",0.1443,0.0605,0.2168,,,,,,
+rescale,5,"mean P(up), points",57.8429,54.7225,60.5963,,,,,,
+detrend,5,"Spearman, last 20-day return",-0.4811,-0.6117,-0.3112,-0.1002,-0.1536,-0.0207,-0.7524,-1.9736,-0.2190
+detrend,5,"Spearman, last 5-day return",-0.3985,-0.4602,-0.3477,-0.0762,-0.1206,-0.0272,,,
+detrend,5,"slope, points per 1 sd of 20-day move",-7.1034,-9.5069,-5.2401,-3.0014,-4.1391,-1.7372,-1.6871,-3.4307,-0.8724
+detrend,5,"network-only Spearman, 20-day",-0.4829,-0.6178,-0.3051,,,,,,
+detrend,5,"trend-line-only Spearman, 20-day",-0.1775,-0.2367,-0.1038,,,,,,
+detrend,5,"network-only Spearman, 5-day",-0.3999,-0.4620,-0.3513,,,,,,
+detrend,5,"trend-line-only Spearman, 5-day",-0.1468,-0.1991,-0.0863,,,,,,
+detrend,5,"mean P(up), points",51.7464,49.9870,53.4315,,,,,,

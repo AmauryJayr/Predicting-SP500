@@ -1,0 +1,9 @@
+property,spearman_with_response,lo,hi,mean_property,sd_property
+volatility level (sd of daily returns),0.3738,0.0853,0.6100,0.0109,0.0058
+drift (mean daily return),-0.1594,-0.4137,0.1370,0.0003,0.0007
+variance ratio VR(20) (below 1 = window mean-reverts),0.0600,-0.0229,0.1636,0.6995,0.2903
+skewness,0.1925,-0.0955,0.4679,-0.3864,0.4646
+excess kurtosis (fat tails),0.2289,-0.0158,0.4207,2.6354,2.2317
+"volatility clustering (autocorr of |return|, lag 1)",0.0885,-0.1720,0.3211,0.1337,0.1165
+max drawdown (in daily-sd units),0.3887,0.1229,0.6080,12.6429,4.2341
+price vs average of window (in sd units),-0.1566,-0.4510,0.1330,6.0214,7.7565
