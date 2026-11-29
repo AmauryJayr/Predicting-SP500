@@ -1,0 +1,12 @@
+,value
+spearman_9E_VR20_vs_GVR,0.3317
+n_9E_ge_0p85,395.0000
+n_GVR_ge_0p85,152.0000
+n_both,79.0000
+median_GVR_among_9E_ge_0p85,0.7095
+median_9E_VR20,0.6427
+median_GVR,0.6587
+spearman_GVR_vs_VR20_overlapping,0.8253
+G_size,600.0000
+G_min_GVR,0.6941
+G_median_GVR,0.7567

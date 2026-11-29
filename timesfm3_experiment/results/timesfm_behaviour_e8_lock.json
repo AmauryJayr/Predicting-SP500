@@ -1,0 +1,6 @@
+{
+ "design_file": "timesfm_behaviour_e8_plan.md",
+ "design_sha256": "a77830c0766092c7f9dbfb69b40f059f7d05d4d1449d1078a3b68cda30e9f45b",
+ "locked_utc": "2026-11-29T07:44:01+00:00",
+ "note": "exploratory; locked before any new E8 forecast was generated. The background facts listed in the plan (distribution of the combined back-and-forth index GVR in the cached E7 windows, and the construction checks of B4) were computed from cached window levels without using any forecast output, before locking."
+}
