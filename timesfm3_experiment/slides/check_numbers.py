@@ -15,7 +15,7 @@ def slide_text(n):
         x = Z.read(part).decode("utf8")
         out.append(" ".join(re.findall(r"<a:t>([^<]*)</a:t>", x)))
     t = " ".join(out)
-    return re.sub(r"\s+", " ", t.replace("&amp;", "&").replace("&quot;", '"').replace("&lt;", "<").replace("&gt;", ">"))
+    return re.sub(r"\s+", " ", t.replace("&amp;", "&").replace("&quot;", '"').replace("&lt;", "<").replace("&gt;", ">").replace("&apos;", "'"))
 TXT = {n: slide_text(n) for n in range(1, 19)}
 n_ok = n_bad = 0
 def chk(slide, shown, why):

@@ -79,7 +79,7 @@ def new_slide(title, notes, title_size=32):
 # ---------------------------------------------------------------- 1 title
 s = new_slide(None, "[~5 s] My part is TimesFM-3. It is a forecasting model from Google that is already trained. The question is simple: can it tell us if the S&P 500 goes up or down, with no training on our data?")
 text(s, 0.8, 2.35, 6.2, 1.0, ["TimesFM-3 on SPY"], size=44, bold=True, name="Title")
-text(s, 0.8, 3.55, 5.9, 1.4, ["Can a model that is already trained call the market's direction?", "Used as is, no training on our data \u00b7 tested on 2019\u20132025"], size=22, space_after=8, color=MUTE, name="Subtitle")
+text(s, 0.8, 3.55, 5.9, 1.4, ["Can a model that is already trained call the market's direction?", "No training on our data \u00b7 tested on 2019\u20132025"], size=22, space_after=8, color=MUTE, name="Subtitle")
 pic(s, FIG / "title_spy.png", 7.2, 2.2, 5.5, "SPY close 2019 to 2025 with the three big falls shaded violet")
 text(s, 7.2, 5.45, 5.5, 0.3, ["SPY (the fund that tracks the S&P 500), 2019–2025; violet = the three big falls (2020, 2022, 2025)"], size=12, color=MUTE)
 
